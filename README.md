@@ -7,7 +7,7 @@ Public monorepo for the LivTorgEx charting and browser-backtest stack:
 | `@ltx-lab/ta`       | `packages/ta`       | Technical-analysis library in pure TypeScript: indicator classes and bar types. No runtime dependencies, no DOM, no React, no klinecharts.             |
 | `@ltx-lab/engine`   | `packages/engine`   | QuantFlow language, runtime, `ta.*` bindings and bot-program runner in pure TypeScript. Uses `@ltx-lab/ta`. No runtime dependencies, no DOM, no React. |
 | `@ltx-lab/backtest` | `packages/backtest` | Browser backtest runner (Web Worker) that executes QuantFlow bot programs on candles. Uses `@ltx-lab/engine` and `@ltx-lab/ta`.                        |
-| `@ltx-lab/chart`    | `packages/chart`    | KLineChart React components, indicators and overlays (formerly `@livtorgex/klinecharts`). Indicator math from `@ltx-lab/ta`.                           |
+| `@ltx-lab/chart`    | `packages/chart`    | KLineChart React components, indicators and overlays. Indicator math from `@ltx-lab/ta`.                                                               |
 
 The browser engine is an independent TypeScript implementation. It accepts the
 same QuantFlow programs as live bots (same grammar, annotations and function
@@ -17,24 +17,16 @@ Results can differ from the server backtest.
 ## Using the packages
 
 The packages ship TypeScript source; consumers compile it themselves (for
-example via Next.js `transpilePackages`).
+example via Next.js `transpilePackages`, or the Vite config).
 
-The repository is not published yet. Consumers use this local folder: their
-`link:dev` script symlinks `packages/{ta,engine,backtest,chart}` into the
-app's `node_modules/@ltx-lab/*` with relative links (`ln -sfnrT`, so the links
-work on any checkout path) and links the packages' own dependencies from the
-app. The consumer also compiles the linked source (for example
-`transpilePackages`, or the Vite config). This setup is for development only.
-
-Once the repository is published, the packages can be installed as git
-subdirectory dependencies at the same ref:
+Install them with pnpm as git subdirectory dependencies, all at the same ref:
 
 ```json
 {
-  "@ltx-lab/chart": "github:LivTorgEx/ltx-lab#dev::path:packages/chart",
-  "@ltx-lab/ta": "github:LivTorgEx/ltx-lab#dev::path:packages/ta",
-  "@ltx-lab/engine": "github:LivTorgEx/ltx-lab#dev::path:packages/engine",
-  "@ltx-lab/backtest": "github:LivTorgEx/ltx-lab#dev::path:packages/backtest"
+  "@ltx-lab/chart": "github:LivTorgEx/ltx-lab#main::path:packages/chart",
+  "@ltx-lab/ta": "github:LivTorgEx/ltx-lab#main::path:packages/ta",
+  "@ltx-lab/engine": "github:LivTorgEx/ltx-lab#main::path:packages/engine",
+  "@ltx-lab/backtest": "github:LivTorgEx/ltx-lab#main::path:packages/backtest"
 }
 ```
 
