@@ -204,8 +204,7 @@ export function applyPositionMargins(
 
 /** The actions that work on the pending entry of a side. */
 export type PendingEntryFunction =
-  | "position.cancel"
-  | "position.update_entry_price";
+  "position.cancel" | "position.update_entry_price";
 
 /**
  * The single pending entry of `side` (live `managed_entries_for_direction`):

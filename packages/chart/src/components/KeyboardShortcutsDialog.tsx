@@ -84,20 +84,18 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
       keys: [shortcut.keys],
     })),
   };
-  const chartSections = GROUP_ORDER.map(
-    (group): ShortcutSection => ({
-      id: group,
-      label: GROUP_LABELS[group],
-      rows: CHART_SHORTCUTS.filter(
-        (shortcut) =>
-          shortcut.group === group && !unavailable.includes(shortcut.id)
-      ).map((shortcut) => ({
-        id: shortcut.id,
-        label: shortcut.label,
-        keys: keyTexts(shortcut, apple),
-      })),
-    })
-  );
+  const chartSections = GROUP_ORDER.map((group): ShortcutSection => ({
+    id: group,
+    label: GROUP_LABELS[group],
+    rows: CHART_SHORTCUTS.filter(
+      (shortcut) =>
+        shortcut.group === group && !unavailable.includes(shortcut.id)
+    ).map((shortcut) => ({
+      id: shortcut.id,
+      label: shortcut.label,
+      keys: keyTexts(shortcut, apple),
+    })),
+  }));
   const sections = [tradingSection, ...chartSections]
     .map((section) => ({
       ...section,
@@ -140,28 +138,26 @@ export const KeyboardShortcutsDialog = memo(function KeyboardShortcutsDialog({
                 {section.label}
               </Text>
               <DescriptionList
-                items={section.rows.map(
-                  (row): DescriptionListItem => ({
-                    id: row.id,
-                    term: row.label,
-                    description: (
-                      <span className="flex flex-wrap items-center gap-1">
-                        {row.keys.map((text, index) => (
-                          <Fragment key={`${text}-${index}`}>
-                            {index > 0 ? (
-                              <Text as="span" variant="caption" tone="muted">
-                                or
-                              </Text>
-                            ) : null}
-                            {text.split("+").map((key, keyIndex) => (
-                              <Kbd key={`${key}-${keyIndex}`}>{key}</Kbd>
-                            ))}
-                          </Fragment>
-                        ))}
-                      </span>
-                    ),
-                  })
-                )}
+                items={section.rows.map((row): DescriptionListItem => ({
+                  id: row.id,
+                  term: row.label,
+                  description: (
+                    <span className="flex flex-wrap items-center gap-1">
+                      {row.keys.map((text, index) => (
+                        <Fragment key={`${text}-${index}`}>
+                          {index > 0 ? (
+                            <Text as="span" variant="caption" tone="muted">
+                              or
+                            </Text>
+                          ) : null}
+                          {text.split("+").map((key, keyIndex) => (
+                            <Kbd key={`${key}-${keyIndex}`}>{key}</Kbd>
+                          ))}
+                        </Fragment>
+                      ))}
+                    </span>
+                  ),
+                }))}
                 layout="inline"
                 density="compact"
               />

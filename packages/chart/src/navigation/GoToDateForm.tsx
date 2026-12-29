@@ -13,8 +13,7 @@ export type GoToFormValue =
 
 /** The times the form stands for, in ms. */
 export type GoToTarget =
-  | { kind: "date"; time: number }
-  | { kind: "range"; from: number; to: number };
+  { kind: "date"; time: number } | { kind: "range"; from: number; to: number };
 
 function twoDigits(value: number): string {
   return String(value).padStart(2, "0");

@@ -15,9 +15,9 @@ registerIndicator<ChaikinMoneyFlowValue, number>({
   calc: (dataList, indicator) => {
     const params = indicator.calcParams;
     const chaikinMoneyFlow = new ChaikinMoneyFlow(calcParam(params, 0, 20));
-    return dataList.map(
-      (bar): ChaikinMoneyFlowValue => ({ cmf: chaikinMoneyFlow.next(bar) })
-    );
+    return dataList.map((bar): ChaikinMoneyFlowValue => ({
+      cmf: chaikinMoneyFlow.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

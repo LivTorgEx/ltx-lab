@@ -227,9 +227,7 @@ export function orderUpdateValue(order: BotOrderUpdate): ValueResult<Value> {
 
 /** Position events in live dispatch order. */
 export type PositionEventKind =
-  | "position_opened"
-  | "position_closed"
-  | "position_update";
+  "position_opened" | "position_closed" | "position_update";
 
 /**
  * The position handlers a quantity change runs, in live order: opened

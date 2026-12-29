@@ -33,19 +33,17 @@ export function zoomSelectionFigures(
   colors: ZoomSelectionColors
 ): OverlayFigure[] {
   const edges = xs.slice(0, 2);
-  const lines = edges.map(
-    (x): OverlayFigure => ({
-      type: "line",
-      ignoreEvent: true,
-      attrs: {
-        coordinates: [
-          { x, y: 0 },
-          { x, y: height },
-        ],
-      },
-      styles: { style: "solid", size: 1, color: colors.edge },
-    })
-  );
+  const lines = edges.map((x): OverlayFigure => ({
+    type: "line",
+    ignoreEvent: true,
+    attrs: {
+      coordinates: [
+        { x, y: 0 },
+        { x, y: height },
+      ],
+    },
+    styles: { style: "solid", size: 1, color: colors.edge },
+  }));
   const [first, second] = edges;
   if (first === undefined || second === undefined) {
     return lines;

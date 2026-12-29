@@ -26,11 +26,9 @@ registerIndicator<SeasonalityProjectionValue, number>({
       dataList,
       Math.floor(calcParam(indicator.calcParams, 0, 2015))
     );
-    return dataList.map(
-      (_, index): SeasonalityProjectionValue => ({
-        projections: index === dataList.length - 1 ? projections : undefined,
-      })
-    );
+    return dataList.map((_, index): SeasonalityProjectionValue => ({
+      projections: index === dataList.length - 1 ? projections : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

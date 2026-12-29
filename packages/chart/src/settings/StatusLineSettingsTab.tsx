@@ -22,9 +22,9 @@ const TITLE_FORMATS: readonly { value: TitleFormat; label: string }[] = [
 
 type StatusLineSwitch = Exclude<
   {
-    [K in keyof ChartSettingsStatusLine]: ChartSettingsStatusLine[K] extends boolean
-      ? K
-      : never;
+    [
+      K in keyof ChartSettingsStatusLine
+    ]: ChartSettingsStatusLine[K] extends boolean ? K : never;
   }[keyof ChartSettingsStatusLine],
   "collapsed" | "title" | "background"
 >;

@@ -229,11 +229,7 @@ export function changeChartType(
 
 /** What klinecharts draws natively for a chart type. */
 export type ChartTypeNative =
-  | "candles"
-  | "hollow_candles"
-  | "line"
-  | "area"
-  | "none";
+  "candles" | "hollow_candles" | "line" | "area" | "none";
 
 /** How a chart type is drawn: natively, by the main-series indicator, or both. */
 export type ChartTypeDrawing = {

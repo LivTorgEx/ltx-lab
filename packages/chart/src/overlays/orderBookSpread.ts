@@ -239,26 +239,24 @@ registerOverlay<OrderBookSpreadData>({
     };
     return [
       box,
-      ...layout.lines.map(
-        ({ text, x, y: lineY }): OverlayFigure => ({
-          type: "text",
-          ignoreEvent: true,
-          attrs: { x, y: lineY, text, align: "left", baseline: "top" },
-          styles: {
-            style: "fill",
-            color: data.foreground,
-            size: style.size,
-            weight: style.weight,
-            family: data.fontFamily,
-            backgroundColor: "transparent",
-            borderSize: 0,
-            paddingLeft: 0,
-            paddingRight: 0,
-            paddingTop: 0,
-            paddingBottom: 0,
-          },
-        })
-      ),
+      ...layout.lines.map(({ text, x, y: lineY }): OverlayFigure => ({
+        type: "text",
+        ignoreEvent: true,
+        attrs: { x, y: lineY, text, align: "left", baseline: "top" },
+        styles: {
+          style: "fill",
+          color: data.foreground,
+          size: style.size,
+          weight: style.weight,
+          family: data.fontFamily,
+          backgroundColor: "transparent",
+          borderSize: 0,
+          paddingLeft: 0,
+          paddingRight: 0,
+          paddingTop: 0,
+          paddingBottom: 0,
+        },
+      })),
     ];
   },
 });

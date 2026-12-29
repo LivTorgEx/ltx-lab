@@ -43,9 +43,9 @@ registerIndicator<AutoPitchforkValue, number>({
     const pitchfork = new AutoPitchfork(
       Math.max(2, Math.floor(calcParam(indicator.calcParams, 0, 10)))
     );
-    return dataList.map(
-      (bar): AutoPitchforkValue => ({ points: pitchfork.next(bar) })
-    );
+    return dataList.map((bar): AutoPitchforkValue => ({
+      points: pitchfork.next(bar),
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

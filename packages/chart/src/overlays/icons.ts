@@ -52,9 +52,7 @@ export const GLYPH_OVERLAY_NAMES: { readonly [Tool in GlyphTool]: string } = {
  * properties carry the glyph); none for a tool armed without a glyph.
  */
 export type GlyphOverlayExtend =
-  | SavedDrawingOverlayData
-  | { glyph: string }
-  | undefined;
+  SavedDrawingOverlayData | { glyph: string } | undefined;
 
 /** The glyph figure callbacks' input: the overlay data, its point and the chart's theme. */
 export type GlyphFigureParams = {

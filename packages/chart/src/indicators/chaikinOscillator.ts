@@ -18,9 +18,9 @@ registerIndicator<ChaikinOscillatorValue, number>({
       calcParam(params, 0, 3),
       calcParam(params, 1, 10)
     );
-    return dataList.map(
-      (bar): ChaikinOscillatorValue => ({ osc: chaikinOscillator.next(bar) })
-    );
+    return dataList.map((bar): ChaikinOscillatorValue => ({
+      osc: chaikinOscillator.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

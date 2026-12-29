@@ -15,9 +15,9 @@ registerIndicator<VisibleAveragePriceValue, number>({
   figures: [],
   calc: (dataList, indicator) => {
     const source = calcSource(indicator.calcParams, 0, "close");
-    return dataList.map(
-      (bar): VisibleAveragePriceValue => ({ source: barSource(bar, source) })
-    );
+    return dataList.map((bar): VisibleAveragePriceValue => ({
+      source: barSource(bar, source),
+    }));
   },
   draw: ({ ctx, chart, indicator, bounding, yAxis }) => {
     const { from, to } = chart.getVisibleRange();

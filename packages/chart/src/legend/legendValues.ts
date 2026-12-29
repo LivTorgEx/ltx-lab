@@ -613,11 +613,7 @@ export function paneButtonsShown(
 
 /** A pane button at the top right of a pane. */
 export type PaneButton =
-  | "move_up"
-  | "move_down"
-  | "maximize"
-  | "collapse"
-  | "remove";
+  "move_up" | "move_down" | "maximize" | "collapse" | "remove";
 
 /**
  * The buttons of `paneId` among the chart's `panes` (`paneStates`, top to bottom): every pane,

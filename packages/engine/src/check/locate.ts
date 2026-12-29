@@ -23,11 +23,7 @@ import type {
 } from "../syntax/ast";
 
 export type LocatedNode =
-  | Statement
-  | FunctionDefinition
-  | StructDefinition
-  | StructField
-  | Annotation;
+  Statement | FunctionDefinition | StructDefinition | StructField | Annotation;
 
 /** Byte offsets of syntax-tree nodes in their source. */
 export class ProgramLocations {

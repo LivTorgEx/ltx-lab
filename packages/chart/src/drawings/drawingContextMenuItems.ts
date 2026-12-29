@@ -156,14 +156,12 @@ export function drawingTemplateItems(
   }
   items.push(
     { kind: "separator", id: "template_saved_separator" },
-    ...templates.map(
-      (template): ActionMenuEntry => ({
-        kind: "action",
-        id: `template_${template.id}`,
-        label: template.name,
-        onSelect: () => actions.applyTemplate(template),
-      })
-    )
+    ...templates.map((template): ActionMenuEntry => ({
+      kind: "action",
+      id: `template_${template.id}`,
+      label: template.name,
+      onSelect: () => actions.applyTemplate(template),
+    }))
   );
   const { removeTemplate } = actions;
   if (removeTemplate !== undefined) {
@@ -173,15 +171,13 @@ export function drawingTemplateItems(
         kind: "submenu",
         id: "template_remove",
         label: "Remove template",
-        items: templates.map(
-          (template): ActionMenuEntry => ({
-            kind: "action",
-            id: `template_remove_${template.id}`,
-            label: template.name,
-            tone: "danger",
-            onSelect: () => removeTemplate(template),
-          })
-        ),
+        items: templates.map((template): ActionMenuEntry => ({
+          kind: "action",
+          id: `template_remove_${template.id}`,
+          label: template.name,
+          tone: "danger",
+          onSelect: () => removeTemplate(template),
+        })),
       }
     );
   }
@@ -285,29 +281,25 @@ export function drawingContextMenuItems(
       id: "visual_order",
       label: "Visual order",
       icon: icon(Layers),
-      items: ORDER_ROWS.map(
-        ({ order, label }): ActionMenuEntry => ({
-          kind: "action",
-          id: `order_${order}`,
-          label,
-          onSelect: () => actions.reorder(order),
-        })
-      ),
+      items: ORDER_ROWS.map(({ order, label }): ActionMenuEntry => ({
+        kind: "action",
+        id: `order_${order}`,
+        label,
+        onSelect: () => actions.reorder(order),
+      })),
     },
     {
       kind: "submenu",
       id: "visibility_on_intervals",
       label: "Visibility on intervals",
       icon: icon(Clock),
-      items: presets.map(
-        ({ preset, visibility }): ActionMenuEntry => ({
-          kind: "radio",
-          id: `visibility_${preset}`,
-          label: INTERVAL_VISIBILITY_PRESET_LABELS[preset],
-          checked: preset === checkedPreset,
-          onSelect: () => actions.setIntervalVisibility(visibility),
-        })
-      ),
+      items: presets.map(({ preset, visibility }): ActionMenuEntry => ({
+        kind: "radio",
+        id: `visibility_${preset}`,
+        label: INTERVAL_VISIBILITY_PRESET_LABELS[preset],
+        checked: preset === checkedPreset,
+        onSelect: () => actions.setIntervalVisibility(visibility),
+      })),
     },
   ];
   if (drawings.length === 1) {
@@ -325,15 +317,13 @@ export function drawingContextMenuItems(
       id: "sync",
       label: "Sync",
       icon: icon(Link2),
-      items: DRAWING_SYNC_CHOICES.map(
-        (choice): ActionMenuEntry => ({
-          kind: "radio",
-          id: `sync_${choice}`,
-          label: DRAWING_SYNC_LABELS[choice],
-          checked: sync === choice,
-          onSelect: () => actions.setSync(choice),
-        })
-      ),
+      items: DRAWING_SYNC_CHOICES.map((choice): ActionMenuEntry => ({
+        kind: "radio",
+        id: `sync_${choice}`,
+        label: DRAWING_SYNC_LABELS[choice],
+        checked: sync === choice,
+        onSelect: () => actions.setSync(choice),
+      })),
     });
   }
   items.push(

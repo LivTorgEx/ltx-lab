@@ -17,10 +17,8 @@ registerIndicator<AverageDirectionalIndexValue, number>({
       calcParam(params, 0, 14),
       calcParam(params, 1, 14)
     );
-    return dataList.map(
-      (bar): AverageDirectionalIndexValue => ({
-        adx: averageDirectionalIndex.next(bar),
-      })
-    );
+    return dataList.map((bar): AverageDirectionalIndexValue => ({
+      adx: averageDirectionalIndex.next(bar),
+    }));
   },
 });

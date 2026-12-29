@@ -133,8 +133,7 @@ export const FORECAST_POINT_AFTER_LAST =
   "each new point must be after the path's last point";
 /** The rule a point that was not placed broke. */
 export type ForecastPointRule =
-  | typeof FORECAST_POINT_AFTER_START
-  | typeof FORECAST_POINT_AFTER_LAST;
+  typeof FORECAST_POINT_AFTER_START | typeof FORECAST_POINT_AFTER_LAST;
 
 /**
  * The notice the app shows (`onNotice`) for `count` points that were not placed, with the
@@ -478,8 +477,7 @@ export const FORECAST_POINT_TAKEN = "A point is already here";
 
 /** What the path's latest right-click hit: one of its points, or its line in a display bucket. */
 export type ForecastMenuTarget =
-  | { kind: "point"; index: number }
-  | { kind: "line"; bucketOpen: number };
+  { kind: "point"; index: number } | { kind: "line"; bucketOpen: number };
 
 /** What the path's menu rows read when its menu opens. */
 export type ForecastMenuContext = {

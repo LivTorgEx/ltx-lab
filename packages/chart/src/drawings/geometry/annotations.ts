@@ -201,21 +201,19 @@ export function textLinePrimitives(
         ? rect.x + rect.width / 2
         : rect.x + rect.width - padding;
   const lead = (layout.lineHeight - layout.style.size) / 2;
-  return layout.lines.map(
-    (line, index): DrawingPrimitive => ({
-      kind: "text",
-      key: `${key}:${index}`,
-      at: { x, y: rect.y + padding + lead + index * layout.lineHeight },
-      text: line,
-      style: layout.style,
-      align,
-      baseline: "top",
-      background: null,
-      border: null,
-      padding: 0,
-      events: false,
-    })
-  );
+  return layout.lines.map((line, index): DrawingPrimitive => ({
+    kind: "text",
+    key: `${key}:${index}`,
+    at: { x, y: rect.y + padding + lead + index * layout.lineHeight },
+    text: line,
+    style: layout.style,
+    align,
+    baseline: "top",
+    background: null,
+    border: null,
+    padding: 0,
+    events: false,
+  }));
 }
 
 /** The corners of `rect`, clockwise from the top left. */
@@ -518,19 +516,17 @@ function notePrimitives(
     width: 1,
     style: "solid",
   };
-  const lines = [0.35, 0.6].map(
-    (part, index): DrawingPrimitive => ({
-      kind: "segment",
-      key: `marker:line:${index}`,
-      from: {
-        x: marker.x + markerSize * 0.25,
-        y: marker.y + markerSize * part,
-      },
-      to: { x: marker.x + markerSize * 0.75, y: marker.y + markerSize * part },
-      stroke: lineStroke,
-      events: false,
-    })
-  );
+  const lines = [0.35, 0.6].map((part, index): DrawingPrimitive => ({
+    kind: "segment",
+    key: `marker:line:${index}`,
+    from: {
+      x: marker.x + markerSize * 0.25,
+      y: marker.y + markerSize * part,
+    },
+    to: { x: marker.x + markerSize * 0.75, y: marker.y + markerSize * part },
+    stroke: lineStroke,
+    events: false,
+  }));
   const parts: DrawingPrimitive[] = [
     {
       kind: "segment",
@@ -936,26 +932,22 @@ export function tablePrimitives(
   };
   const grid: DrawingPrimitive[] = properties.border.visible
     ? [
-        ...ys.map(
-          (y, index): DrawingPrimitive => ({
-            kind: "segment",
-            key: `grid:row:${index}`,
-            from: { x: at.x, y },
-            to: { x: right, y },
-            stroke,
-            events: false,
-          })
-        ),
-        ...xs.map(
-          (x, index): DrawingPrimitive => ({
-            kind: "segment",
-            key: `grid:column:${index}`,
-            from: { x, y: at.y },
-            to: { x, y: bottom },
-            stroke,
-            events: false,
-          })
-        ),
+        ...ys.map((y, index): DrawingPrimitive => ({
+          kind: "segment",
+          key: `grid:row:${index}`,
+          from: { x: at.x, y },
+          to: { x: right, y },
+          stroke,
+          events: false,
+        })),
+        ...xs.map((x, index): DrawingPrimitive => ({
+          kind: "segment",
+          key: `grid:column:${index}`,
+          from: { x, y: at.y },
+          to: { x, y: bottom },
+          stroke,
+          events: false,
+        })),
       ]
     : [];
   const style = properties.textStyle;

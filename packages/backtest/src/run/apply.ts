@@ -97,11 +97,7 @@ import type { RunEventQueue } from "./events";
 
 /** Fields the result log fills in: the id, the repeat count and the bars. */
 type MarkerLogFields =
-  | "id"
-  | "count"
-  | "last_time"
-  | "bar_time"
-  | "last_bar_time";
+  "id" | "count" | "last_time" | "bar_time" | "last_bar_time";
 
 /** One occurrence of a result marker, before the log lists it. */
 export type BacktestMarkerDraft =

@@ -173,13 +173,11 @@ function defineIndicator<N extends string>(
     title: spec.title,
     parameters: spec.parameters,
     parameterCounts: spec.parameterCounts,
-    outputs: spec.outputs.map(
-      (output): IndicatorOutput => ({
-        name: output.name,
-        kind: output.kind,
-        nullable: output.nullable ?? false,
-      })
-    ),
+    outputs: spec.outputs.map((output): IndicatorOutput => ({
+      name: output.name,
+      kind: output.kind,
+      nullable: output.nullable ?? false,
+    })),
     pane: spec.pane,
     check: spec.check ?? noCheck,
     create: spec.create,

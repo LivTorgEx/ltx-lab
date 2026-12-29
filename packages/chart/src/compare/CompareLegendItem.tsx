@@ -35,15 +35,13 @@ function compareMenuEntries(
       kind: "submenu",
       id: "pin-to-scale",
       label: "Pin to scale",
-      items: COMPARE_MODES.map(
-        (mode): ActionMenuEntry => ({
-          kind: "radio",
-          id: `mode-${mode}`,
-          label: COMPARE_MODE_LABELS[mode],
-          checked: item.mode === mode,
-          onSelect: () => onChange({ kind: "mode", symbolKey, mode }),
-        })
-      ),
+      items: COMPARE_MODES.map((mode): ActionMenuEntry => ({
+        kind: "radio",
+        id: `mode-${mode}`,
+        label: COMPARE_MODE_LABELS[mode],
+        checked: item.mode === mode,
+        onSelect: () => onChange({ kind: "mode", symbolKey, mode }),
+      })),
     },
     { kind: "separator", id: "separator" },
     {

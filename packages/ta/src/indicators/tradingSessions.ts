@@ -92,8 +92,7 @@ export function tradingSessionBoxes(
   const boxes: TradingSessionBox[] = [];
   sessions.forEach((session, sessionIndex) => {
     let active:
-      | (TradingSessionBox & { sum: number; count: number })
-      | undefined;
+      (TradingSessionBox & { sum: number; count: number }) | undefined;
     bars.forEach((bar, index) => {
       const previous = bars[index - 1];
       const newDay =

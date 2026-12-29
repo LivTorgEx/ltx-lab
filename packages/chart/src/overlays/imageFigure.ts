@@ -8,9 +8,7 @@ import { IMAGE_FIGURE_TYPE, type ImageFigureAttrs } from "../drawings/figures";
 
 /** A value that loads in the background. */
 export type Settled<Value> =
-  | { kind: "loading" }
-  | { kind: "ready"; value: Value }
-  | { kind: "failed" };
+  { kind: "loading" } | { kind: "ready"; value: Value } | { kind: "failed" };
 
 /**
  * Told once when a value it waited for is ready or has failed (a figure drawn without it

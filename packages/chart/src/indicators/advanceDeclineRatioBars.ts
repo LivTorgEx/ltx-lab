@@ -17,11 +17,9 @@ registerIndicator<AdvanceDeclineRatioBarsValue, number>({
     const advanceDeclineRatioBars = new AdvanceDeclineRatioBars(
       calcParam(params, 0, 9)
     );
-    return dataList.map(
-      (bar): AdvanceDeclineRatioBarsValue => ({
-        ratio: advanceDeclineRatioBars.next(bar),
-      })
-    );
+    return dataList.map((bar): AdvanceDeclineRatioBarsValue => ({
+      ratio: advanceDeclineRatioBars.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [1]);

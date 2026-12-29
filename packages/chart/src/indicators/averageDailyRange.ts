@@ -14,8 +14,8 @@ registerIndicator<AverageDailyRangeValue, number>({
   calc: (dataList, indicator) => {
     const params = indicator.calcParams;
     const averageDailyRange = new AverageDailyRange(calcParam(params, 0, 14));
-    return dataList.map(
-      (bar): AverageDailyRangeValue => ({ adr: averageDailyRange.next(bar) })
-    );
+    return dataList.map((bar): AverageDailyRangeValue => ({
+      adr: averageDailyRange.next(bar),
+    }));
   },
 });

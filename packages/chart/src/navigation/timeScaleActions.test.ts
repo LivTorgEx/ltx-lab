@@ -150,9 +150,10 @@ test("Reset time scale restores the default bar space, the right margin and the 
 });
 
 test("the most recent bar is the last real one: forecast candles after it show to its right", () => {
-  const forecast = hourlyBars(300 * HOUR_MS, 6).map(
-    (candle): KLineData => ({ ...candle, forecast: true })
-  );
+  const forecast = hourlyBars(300 * HOUR_MS, 6).map((candle): KLineData => ({
+    ...candle,
+    forecast: true,
+  }));
   const chart = timeScaleChart([...hourlyBars(0, 300), ...forecast]);
   const offsetBars = chart.state.offsetRight / chart.state.barSpace;
 
@@ -175,9 +176,10 @@ test("the most recent bar is the last real one: forecast candles after it show t
 
 test("the most recent bar stays the last real one when the scroll to the data's end adds forecast candles", () => {
   const forecast = (start: number, count: number) =>
-    hourlyBars(start * HOUR_MS, count).map(
-      (candle): KLineData => ({ ...candle, forecast: true })
-    );
+    hourlyBars(start * HOUR_MS, count).map((candle): KLineData => ({
+      ...candle,
+      forecast: true,
+    }));
   const chart = timeScaleChart([...hourlyBars(0, 300), ...forecast(300, 6)]);
   const offsetBars = chart.state.offsetRight / chart.state.barSpace;
   const page = forecast(306, 40);

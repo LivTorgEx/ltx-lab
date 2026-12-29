@@ -26,9 +26,9 @@ registerIndicator<BullBearPowerValue, number>({
   ],
   calc: (dataList, indicator) => {
     const power = new BullBearPower(calcParam(indicator.calcParams, 0, 13));
-    return dataList.map(
-      (bar): BullBearPowerValue => ({ bbp: power.next(bar) })
-    );
+    return dataList.map((bar): BullBearPowerValue => ({
+      bbp: power.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

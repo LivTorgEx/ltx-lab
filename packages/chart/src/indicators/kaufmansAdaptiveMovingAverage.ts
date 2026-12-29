@@ -20,10 +20,8 @@ registerIndicator<KaufmansAdaptiveMovingAverageValue, number>({
       calcParam(params, 2, 2),
       calcParam(params, 3, 30)
     );
-    return dataList.map(
-      (bar): KaufmansAdaptiveMovingAverageValue => ({
-        kama: kama.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): KaufmansAdaptiveMovingAverageValue => ({
+      kama: kama.next(barSource(bar, source)),
+    }));
   },
 });

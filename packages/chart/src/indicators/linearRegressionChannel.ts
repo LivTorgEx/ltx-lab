@@ -24,11 +24,9 @@ registerIndicator<LinearRegressionChannelValue, number>({
   figures: [],
   calc: (dataList, indicator) => {
     const source = calcSource(indicator.calcParams, 1, "close");
-    return dataList.map(
-      (bar): LinearRegressionChannelValue => ({
-        source: barSource(bar, source),
-      })
-    );
+    return dataList.map((bar): LinearRegressionChannelValue => ({
+      source: barSource(bar, source),
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

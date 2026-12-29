@@ -905,7 +905,7 @@ function moduleStores(
       }
     }
   }
-  for (let changed = true; changed; ) {
+  for (let changed = true; changed;) {
     changed = false;
     for (const { assigned, called } of effects.values()) {
       for (const callee of called) {

@@ -59,15 +59,13 @@ export function timeAxisMenuItems(
       kind: "submenu",
       id: "time_zone",
       label: "Time zone",
-      items: state.zones.map(
-        ({ zone, label }): ActionMenuEntry => ({
-          kind: "radio",
-          id: `time_zone_${zone}`,
-          label,
-          checked: zone === state.selectedZone,
-          onSelect: () => actions.setTimeZone(zone),
-        })
-      ),
+      items: state.zones.map(({ zone, label }): ActionMenuEntry => ({
+        kind: "radio",
+        id: `time_zone_${zone}`,
+        label,
+        checked: zone === state.selectedZone,
+        onSelect: () => actions.setTimeZone(zone),
+      })),
     },
     {
       kind: "checkbox",

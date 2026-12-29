@@ -46,9 +46,10 @@ export function indicatorDialogRows(
   catalog: readonly IndicatorCatalogEntry[],
   runPnl?: BacktestPnlEntry
 ): IndicatorDialogRow[] {
-  const indicators = catalog.map(
-    (entry): IndicatorDialogRow => ({ kind: "indicator", entry })
-  );
+  const indicators = catalog.map((entry): IndicatorDialogRow => ({
+    kind: "indicator",
+    entry,
+  }));
   const all: IndicatorDialogRow[] =
     runPnl === undefined
       ? indicators

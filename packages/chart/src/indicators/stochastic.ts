@@ -14,8 +14,8 @@ registerIndicator<StochasticOutput, number>({
     const [periodK, smothK, periodD] = indicator.calcParams;
     const nextStoch = new Stochastic(periodK, smothK, periodD);
 
-    return kLineDataList.map(
-      (kLineData): StochasticOutput => nextStoch.next(kLineData)
+    return kLineDataList.map((kLineData): StochasticOutput =>
+      nextStoch.next(kLineData)
     );
   },
 });

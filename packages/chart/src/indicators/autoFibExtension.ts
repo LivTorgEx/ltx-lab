@@ -41,11 +41,9 @@ registerIndicator<AutoFibExtensionValue, number>({
       fib.next(bar);
     }
     const extension = fib.result();
-    return dataList.map(
-      (_, index): AutoFibExtensionValue => ({
-        extension: index === dataList.length - 1 ? extension : undefined,
-      })
-    );
+    return dataList.map((_, index): AutoFibExtensionValue => ({
+      extension: index === dataList.length - 1 ? extension : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

@@ -20,11 +20,9 @@ registerIndicator<UlcerIndexValue, number>({
     const params = indicator.calcParams;
     const source = calcSource(params, 0, "close");
     const ulcerIndex = new UlcerIndex(calcParam(params, 1, 14));
-    return dataList.map(
-      (bar): UlcerIndexValue => ({
-        ui: ulcerIndex.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): UlcerIndexValue => ({
+      ui: ulcerIndex.next(barSource(bar, source)),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

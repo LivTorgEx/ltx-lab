@@ -76,11 +76,7 @@ export type BacktestSymbol = {
 
 /** How the form edits an action parameter (Rust `BotActionParamVariant`). */
 export type BacktestActionParamVariant =
-  | "Number"
-  | "Direction"
-  | "OrderType"
-  | "PriceRange"
-  | "Select";
+  "Number" | "Direction" | "OrderType" | "PriceRange" | "Select";
 
 /** One option of a `Select` parameter. */
 export type BacktestActionParamOption = {
@@ -359,9 +355,7 @@ export type ForecastErrorReason =
  *   two quality bar closes.
  */
 export type BacktestUnsupportedFeature =
-  | "modules"
-  | "timeframe_below_quality"
-  | "timeframe_not_quality_multiple";
+  "modules" | "timeframe_below_quality" | "timeframe_not_quality_multiple";
 
 /** Why a run produced no result. */
 export type BacktestRunError =

@@ -18,13 +18,7 @@ import type {
 } from "../syntax/ast";
 
 export type ExpressionType =
-  | "null"
-  | "boolean"
-  | "number"
-  | "decimal"
-  | "string"
-  | "array"
-  | "object";
+  "null" | "boolean" | "number" | "decimal" | "string" | "array" | "object";
 
 /** Known types of variables (and, in the script form, assigned paths). */
 export type VariableTypes = ReadonlyMap<string, ExpressionType>;

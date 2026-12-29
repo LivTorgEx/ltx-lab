@@ -3,12 +3,7 @@
  * `typeof` / `Array.isArray` checks, never with assertions.
  */
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | JsonValue[]
-  | JsonObject;
+  null | boolean | number | string | JsonValue[] | JsonObject;
 
 export type JsonObject = { [key: string]: JsonValue };
 

@@ -451,8 +451,7 @@ export function fieldOption(
 
 /** A typed field input: a value to store, or text that is not one. */
 export type FieldInput<Value> =
-  | { kind: "value"; value: Value }
-  | { kind: "invalid" };
+  { kind: "value"; value: Value } | { kind: "invalid" };
 
 /**
  * The value a number field stores for the typed `text`: limited to the field's range and

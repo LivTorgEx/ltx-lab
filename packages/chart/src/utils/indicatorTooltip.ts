@@ -266,12 +266,10 @@ export function readOnlyTooltipDataSource<D>({
     indicator,
     index,
     figureWalkContext(chart)
-  ).map(
-    ({ title, text, color }): TooltipLegend => ({
-      title: { text: title, color },
-      value: { text, color },
-    })
-  );
+  ).map(({ title, text, color }): TooltipLegend => ({
+    title: { text: title, color },
+    value: { text, color },
+  }));
   const inputs = indicatorInputsText(indicator);
   return {
     name: indicator.shortName,

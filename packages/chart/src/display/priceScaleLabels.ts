@@ -209,12 +209,7 @@ export function formatAxisPrice(
 
 /** What a price level marks; its colour comes from the kind (`priceLevelColor`). */
 export type PriceLevelKind =
-  | "previous_close"
-  | "high"
-  | "low"
-  | "bid"
-  | "ask"
-  | "indicator";
+  "previous_close" | "high" | "low" | "bid" | "ask" | "indicator";
 
 /**
  * Where a level's label is drawn. `axis`: on the price axis at the level's pixel (No

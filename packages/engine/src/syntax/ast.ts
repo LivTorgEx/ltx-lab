@@ -21,10 +21,7 @@ export type NumberLiteral = { readonly kind: "number"; readonly value: number };
 export type StringLiteral = { readonly kind: "string"; readonly value: string };
 
 export type Literal =
-  | NullLiteral
-  | BooleanLiteral
-  | NumberLiteral
-  | StringLiteral;
+  NullLiteral | BooleanLiteral | NumberLiteral | StringLiteral;
 
 /** `!`/`not` and unary `-`. */
 export type UnaryOperator = "not" | "negate";

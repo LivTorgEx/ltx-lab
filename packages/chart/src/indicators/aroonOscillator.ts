@@ -25,9 +25,9 @@ registerIndicator<AroonOscillatorValue, number>({
   ],
   calc: (dataList, indicator) => {
     const aroon = new AroonOscillator(calcParam(indicator.calcParams, 0, 14));
-    return dataList.map(
-      (bar): AroonOscillatorValue => ({ osc: aroon.next(bar) })
-    );
+    return dataList.map((bar): AroonOscillatorValue => ({
+      osc: aroon.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0, 90, -90]);

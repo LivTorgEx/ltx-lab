@@ -128,15 +128,13 @@ export function indicatorMenuEntries(
         kind: "submenu",
         id: "pin-to-scale",
         label: "Pin to scale",
-        items: PIN_CHOICES.map(
-          (pin): ActionMenuEntry => ({
-            kind: "radio",
-            id: `pin-${pin}`,
-            label: INDICATOR_PIN_LABELS[pin],
-            checked: handlers.pin === pin,
-            onSelect: () => handlers.onPin(pin),
-          })
-        ),
+        items: PIN_CHOICES.map((pin): ActionMenuEntry => ({
+          kind: "radio",
+          id: `pin-${pin}`,
+          label: INDICATOR_PIN_LABELS[pin],
+          checked: handlers.pin === pin,
+          onSelect: () => handlers.onPin(pin),
+        })),
       },
       {
         kind: "submenu",

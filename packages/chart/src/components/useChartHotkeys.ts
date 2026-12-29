@@ -50,8 +50,7 @@ export function useApplePlatform(): boolean {
 
 /** What a key typed on the chart opens (type-to-search). */
 export type TypeToSearchTarget =
-  | { kind: "symbol"; text: string }
-  | { kind: "interval"; text: string };
+  { kind: "symbol"; text: string } | { kind: "interval"; text: string };
 
 /** Input types that take no typed text (their keys can open the searches). */
 const NON_TEXT_INPUTS: ReadonlySet<string> = new Set([

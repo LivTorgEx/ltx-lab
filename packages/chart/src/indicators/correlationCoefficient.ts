@@ -40,14 +40,12 @@ registerIndicator<
     for (const bar of indicator.extendData?.bars ?? []) {
       others.set(bar.timestamp, barSource(bar, source));
     }
-    return dataList.map(
-      (bar): CorrelationCoefficientValue => ({
-        correlation: correlation.next(
-          barSource(bar, source),
-          others.get(bar.timestamp)
-        ),
-      })
-    );
+    return dataList.map((bar): CorrelationCoefficientValue => ({
+      correlation: correlation.next(
+        barSource(bar, source),
+        others.get(bar.timestamp)
+      ),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [1, 0, -1]);

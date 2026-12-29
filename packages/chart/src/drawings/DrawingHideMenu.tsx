@@ -45,16 +45,14 @@ export function hideMenuItems(
   keys: string | undefined
 ): ActionMenuEntry[] {
   const drawings = session.drawingsSettings;
-  return DRAWING_HIDE_OPTIONS.map(
-    (row): ActionMenuEntry => ({
-      kind: "checkbox",
-      id: row,
-      label: DRAWING_HIDE_LABELS[row],
-      checked: hideOptionOn(drawings, row),
-      ...(row === "drawings" && keys !== undefined ? { shortcut: keys } : {}),
-      onCheckedChange: () => session.toggleHide(row),
-    })
-  );
+  return DRAWING_HIDE_OPTIONS.map((row): ActionMenuEntry => ({
+    kind: "checkbox",
+    id: row,
+    label: DRAWING_HIDE_LABELS[row],
+    checked: hideOptionOn(drawings, row),
+    ...(row === "drawings" && keys !== undefined ? { shortcut: keys } : {}),
+    onCheckedChange: () => session.toggleHide(row),
+  }));
 }
 
 /**

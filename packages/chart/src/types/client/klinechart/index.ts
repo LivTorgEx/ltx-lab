@@ -2,11 +2,7 @@ import type { PositionOrder } from "../order";
 import type { PositionDirection } from "../direction";
 
 export type KLineChartPositionStatus =
-  | "created"
-  | "in_progress"
-  | "finishing"
-  | "completed"
-  | "failed";
+  "created" | "in_progress" | "finishing" | "completed" | "failed";
 
 export type KLineChartPositionOrder = PositionOrder;
 

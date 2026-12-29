@@ -34,11 +34,9 @@ registerIndicator<GapsValue, number>({
       gaps.next(bar);
     }
     const list = gaps.gaps();
-    return dataList.map(
-      (_, index): GapsValue => ({
-        gaps: index === dataList.length - 1 ? list : undefined,
-      })
-    );
+    return dataList.map((_, index): GapsValue => ({
+      gaps: index === dataList.length - 1 ? list : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

@@ -18,9 +18,9 @@ registerIndicator<ConnorsRsiValue, number>({
       calcParam(params, 1, 2),
       calcParam(params, 2, 100)
     );
-    return dataList.map(
-      (bar): ConnorsRsiValue => ({ crsi: connorsRsi.next(bar.close) })
-    );
+    return dataList.map((bar): ConnorsRsiValue => ({
+      crsi: connorsRsi.next(bar.close),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [70, 50, 30]);

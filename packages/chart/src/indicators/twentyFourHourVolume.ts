@@ -21,13 +21,11 @@ registerIndicator<TwentyFourHourVolumeValue, number>({
   calc: (dataList, indicator) => {
     const source = calcSource(indicator.calcParams, 0, "close");
     const volume = new TwentyFourHourVolume(barInterval(dataList));
-    return dataList.map(
-      (bar): TwentyFourHourVolumeValue => ({
-        volume24h: volume.next(
-          bar.timestamp,
-          barSource(bar, source) * barVolume(bar)
-        ),
-      })
-    );
+    return dataList.map((bar): TwentyFourHourVolumeValue => ({
+      volume24h: volume.next(
+        bar.timestamp,
+        barSource(bar, source) * barVolume(bar)
+      ),
+    }));
   },
 });

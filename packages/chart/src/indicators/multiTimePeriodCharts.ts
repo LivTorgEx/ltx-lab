@@ -60,11 +60,9 @@ registerIndicator<MultiTimePeriodChartsValue, number>({
         "highLow",
       heikinAshi: calcFlag(params, 3, false),
     });
-    return dataList.map(
-      (_, index): MultiTimePeriodChartsValue => ({
-        boxes: index === dataList.length - 1 ? boxes : undefined,
-      })
-    );
+    return dataList.map((_, index): MultiTimePeriodChartsValue => ({
+      boxes: index === dataList.length - 1 ? boxes : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, xAxis, yAxis } = params;

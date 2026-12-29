@@ -14,8 +14,8 @@ registerIndicator<McGinleyDynamicValue, number>({
   figures: [{ key: "mg", title: "McGinley dynamic: ", type: "line" }],
   calc: (dataList, indicator) => {
     const mg = new McGinleyDynamic(calcParam(indicator.calcParams, 0, 14));
-    return dataList.map(
-      (bar): McGinleyDynamicValue => ({ mg: mg.next(bar.close) })
-    );
+    return dataList.map((bar): McGinleyDynamicValue => ({
+      mg: mg.next(bar.close),
+    }));
   },
 });

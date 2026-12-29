@@ -44,9 +44,9 @@ registerIndicator<BbTrendValue, number>({
       calcParam(params, 1, 50),
       calcParam(params, 2, 2)
     );
-    return dataList.map(
-      (bar): BbTrendValue => ({ bbTrend: bbTrend.next(bar.close) })
-    );
+    return dataList.map((bar): BbTrendValue => ({
+      bbTrend: bbTrend.next(bar.close),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

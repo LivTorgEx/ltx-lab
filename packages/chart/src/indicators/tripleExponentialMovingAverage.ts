@@ -16,10 +16,8 @@ registerIndicator<TripleExponentialMovingAverageValue, number>({
     const tema = new TripleExponentialMovingAverage(
       calcParam(indicator.calcParams, 0, 9)
     );
-    return dataList.map(
-      (bar): TripleExponentialMovingAverageValue => ({
-        tema: tema.next(bar.close),
-      })
-    );
+    return dataList.map((bar): TripleExponentialMovingAverageValue => ({
+      tema: tema.next(bar.close),
+    }));
   },
 });

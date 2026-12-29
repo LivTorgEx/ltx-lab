@@ -38,9 +38,9 @@ registerIndicator<AutoFibRetracementValue, number>({
       calcParam(params, 0, 3),
       Math.max(2, Math.floor(calcParam(params, 1, 10)))
     );
-    return dataList.map(
-      (bar): AutoFibRetracementValue => ({ leg: fib.next(bar) })
-    );
+    return dataList.map((bar): AutoFibRetracementValue => ({
+      leg: fib.next(bar),
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

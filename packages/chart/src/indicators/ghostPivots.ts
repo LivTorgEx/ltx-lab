@@ -28,14 +28,12 @@ registerIndicator<GhostPivotsValue, number>({
   calcParams: [1, 1, 1, 1],
   figures: [
     { key: "close", title: "Close Price: ", type: "line" },
-    ...MARKS.map(
-      ({ key, char }, index): IndicatorFigure<GhostPivotsValue> => ({
-        key,
-        title: `${char}: `,
-        type: "none",
-        styles: ({ defaultStyles }) => lineColorStyle(defaultStyles, index + 1),
-      })
-    ),
+    ...MARKS.map(({ key, char }, index): IndicatorFigure<GhostPivotsValue> => ({
+      key,
+      title: `${char}: `,
+      type: "none",
+      styles: ({ defaultStyles }) => lineColorStyle(defaultStyles, index + 1),
+    })),
   ],
   calc: (dataList, indicator) => {
     const params = indicator.calcParams;

@@ -145,11 +145,7 @@ export type ProgramAlert = {
  * are allowed only in `main`, `@on_signal` and `@on_action` handlers.
  */
 export type EvaluationScope =
-  | "main"
-  | "signal"
-  | "action"
-  | "indicator"
-  | "event";
+  "main" | "signal" | "action" | "indicator" | "event";
 
 /** Everything one successful evaluation asks the host to do. */
 export type ProgramEffects = {

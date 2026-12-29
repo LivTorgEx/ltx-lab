@@ -15,9 +15,9 @@ registerIndicator<EldersForceIndexValue, number>({
   calc: (dataList, indicator) => {
     const params = indicator.calcParams;
     const eldersForceIndex = new EldersForceIndex(calcParam(params, 0, 13));
-    return dataList.map(
-      (bar): EldersForceIndexValue => ({ efi: eldersForceIndex.next(bar) })
-    );
+    return dataList.map((bar): EldersForceIndexValue => ({
+      efi: eldersForceIndex.next(bar),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

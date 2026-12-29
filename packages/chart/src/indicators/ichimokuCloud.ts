@@ -59,14 +59,12 @@ registerIndicator<IchimokuCloudValue, number>({
       -offset,
       undefined
     );
-    return rows.map(
-      (row, index): IchimokuCloudValue => ({
-        ...row,
-        lagging: lagging[index],
-        shiftedA: rows[index - offset]?.leadingA,
-        shiftedB: rows[index - offset]?.leadingB,
-      })
-    );
+    return rows.map((row, index): IchimokuCloudValue => ({
+      ...row,
+      lagging: lagging[index],
+      shiftedA: rows[index - offset]?.leadingA,
+      shiftedB: rows[index - offset]?.leadingB,
+    }));
   },
   draw: (params) => {
     const result = params.indicator.result;

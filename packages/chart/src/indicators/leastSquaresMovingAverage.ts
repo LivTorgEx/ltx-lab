@@ -16,10 +16,8 @@ registerIndicator<LeastSquaresMovingAverageValue, number>({
     const [period] = indicator.calcParams;
     const nextLSMA = new LeastSquaresMovingAverage(period);
 
-    return kLineDataList.map(
-      (kLineData): LeastSquaresMovingAverageValue => ({
-        lsma: nextLSMA.next(kLineData),
-      })
-    );
+    return kLineDataList.map((kLineData): LeastSquaresMovingAverageValue => ({
+      lsma: nextLSMA.next(kLineData),
+    }));
   },
 });

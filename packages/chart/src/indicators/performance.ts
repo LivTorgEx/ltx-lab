@@ -74,11 +74,9 @@ registerIndicator<PerformanceValue, number, PerformanceData | undefined>({
         ),
       });
     }
-    return dataList.map(
-      (_, index): PerformanceValue => ({
-        rows: index === dataList.length - 1 ? rows : undefined,
-      })
-    );
+    return dataList.map((_, index): PerformanceValue => ({
+      rows: index === dataList.length - 1 ? rows : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding } = params;

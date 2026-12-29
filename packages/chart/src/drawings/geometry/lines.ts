@@ -475,21 +475,19 @@ export function statsBoxPrimitives(
     border: { color, width: 1, style: "solid" },
     events: false,
   };
-  const texts = rows.map(
-    (row, index): DrawingPrimitive => ({
-      kind: "text",
-      key: `stats:${index}`,
-      at: { x: x + STATS_PADDING, y: y + STATS_PADDING + index * rowHeight },
-      text: row,
-      style: STATS_TEXT_STYLE,
-      align: "left",
-      baseline: "top",
-      background: null,
-      border: null,
-      padding: 0,
-      events: false,
-    })
-  );
+  const texts = rows.map((row, index): DrawingPrimitive => ({
+    kind: "text",
+    key: `stats:${index}`,
+    at: { x: x + STATS_PADDING, y: y + STATS_PADDING + index * rowHeight },
+    text: row,
+    style: STATS_TEXT_STYLE,
+    align: "left",
+    baseline: "top",
+    background: null,
+    border: null,
+    padding: 0,
+    events: false,
+  }));
   return [background, ...texts];
 }
 

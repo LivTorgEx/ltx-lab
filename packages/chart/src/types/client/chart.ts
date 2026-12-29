@@ -328,8 +328,7 @@ export type ChartPointAndFigureTypeStyle = {
 
 /** Price row size of the volume-based types. */
 export type ChartRowSize =
-  | { kind: "auto"; atrLength: number }
-  | { kind: "ticks"; ticksPerRow: number };
+  { kind: "auto"; atrLength: number } | { kind: "ticks"; ticksPerRow: number };
 
 /** A level that can be switched off, with its percent value (value area, imbalance). */
 export type ChartPercentLevel = { visible: boolean; percent: number };
@@ -392,8 +391,7 @@ export type ChartTpoTypeStyle = {
 /** Session volume profile: the profile part; its candles use `chartStyles.candles`. */
 export type ChartSessionProfileTypeStyle = {
   rowsLayout:
-    | { kind: "rows"; rows: number }
-    | { kind: "ticks"; ticksPerRow: number };
+    { kind: "rows"; rows: number } | { kind: "ticks"; ticksPerRow: number };
   volume: "up_down" | "total" | "delta";
   valueAreaPercent: number;
   extendPocVaRight: boolean;

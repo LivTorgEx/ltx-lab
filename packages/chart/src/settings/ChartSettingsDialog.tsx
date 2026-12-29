@@ -32,11 +32,7 @@ import { useSettingsDraft } from "./useSettingsDraft";
 
 /** The tabs of the Settings dialog. */
 export type ChartSettingsTab =
-  | "symbol"
-  | "status_line"
-  | "scales"
-  | "canvas"
-  | "alerts";
+  "symbol" | "status_line" | "scales" | "canvas" | "alerts";
 
 /** The tabs in TradingView's order (Trading is the Display menu's; Events has no data). */
 const TABS: readonly {

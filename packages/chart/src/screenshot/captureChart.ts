@@ -103,13 +103,7 @@ export type CaptionText = {
 };
 
 type DateTimeField =
-  | "year"
-  | "month"
-  | "day"
-  | "hour"
-  | "minute"
-  | "second"
-  | "timeZoneName";
+  "year" | "month" | "day" | "hour" | "minute" | "second" | "timeZoneName";
 
 type DateTimeParts = Readonly<Record<DateTimeField, string>>;
 

@@ -302,15 +302,13 @@ export function lineWithMarkersGeometry(
       style.line,
       drawingLineDash(style.lineStyle, style.line.width)
     ),
-    ...points.map(
-      ({ x, y }): SeriesPrimitive => ({
-        kind: "circle",
-        x,
-        y,
-        radius,
-        fill: style.line.color,
-      })
-    ),
+    ...points.map(({ x, y }): SeriesPrimitive => ({
+      kind: "circle",
+      x,
+      y,
+      radius,
+      fill: style.line.color,
+    })),
   ];
 }
 
@@ -478,16 +476,14 @@ export function baselineGeometry(
 ): SeriesPrimitive[] {
   const baseY = baselineY(frame.height, style.baseLevelPercent);
   const runs = baselineRuns(sourcePoints(frame, style.priceSource), baseY);
-  const fills = runs.map(
-    ({ side, points }): SeriesPrimitive => ({
-      kind: "polygon",
-      points: baselineFill(points, baseY),
-      fill: {
-        kind: "solid",
-        color: side === "top" ? style.topFill : style.bottomFill,
-      },
-    })
-  );
+  const fills = runs.map(({ side, points }): SeriesPrimitive => ({
+    kind: "polygon",
+    points: baselineFill(points, baseY),
+    fill: {
+      kind: "solid",
+      color: side === "top" ? style.topFill : style.bottomFill,
+    },
+  }));
   const lines = runs.map(({ side, points }) =>
     polyline(points, side === "top" ? style.topLine : style.bottomLine)
   );

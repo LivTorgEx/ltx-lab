@@ -18,8 +18,8 @@ registerIndicator<UltimateOscillatorValue, number>({
       calcParam(params, 1, 14),
       calcParam(params, 2, 28)
     );
-    return dataList.map(
-      (bar): UltimateOscillatorValue => ({ uo: ultimateOscillator.next(bar) })
-    );
+    return dataList.map((bar): UltimateOscillatorValue => ({
+      uo: ultimateOscillator.next(bar),
+    }));
   },
 });

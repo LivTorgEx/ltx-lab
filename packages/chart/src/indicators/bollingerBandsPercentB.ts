@@ -24,11 +24,9 @@ registerIndicator<BollingerBandsPercentBValue, number>({
       calcParam(params, 0, 20),
       calcParam(params, 2, 2)
     );
-    return dataList.map(
-      (bar): BollingerBandsPercentBValue => ({
-        bbr: bollingerBandsPercentB.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): BollingerBandsPercentBValue => ({
+      bbr: bollingerBandsPercentB.next(barSource(bar, source)),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [1, 0.5, 0]);

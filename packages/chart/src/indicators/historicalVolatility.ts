@@ -18,8 +18,8 @@ registerIndicator<HistoricalVolatilityValue, number>({
       calcParam(indicator.calcParams, 0, 10),
       HistoricalVolatility.perOfInterval(barInterval(dataList))
     );
-    return dataList.map(
-      (bar): HistoricalVolatilityValue => ({ hv: hv.next(bar.close) })
-    );
+    return dataList.map((bar): HistoricalVolatilityValue => ({
+      hv: hv.next(bar.close),
+    }));
   },
 });

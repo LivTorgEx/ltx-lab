@@ -14,11 +14,9 @@ registerIndicator<TrendStrengthIndexValue, number>({
   calc: (dataList, indicator) => {
     const params = indicator.calcParams;
     const trendStrengthIndex = new TrendStrengthIndex(calcParam(params, 0, 14));
-    return dataList.map(
-      (bar): TrendStrengthIndexValue => ({
-        tsi: trendStrengthIndex.next(bar.close),
-      })
-    );
+    return dataList.map((bar): TrendStrengthIndexValue => ({
+      tsi: trendStrengthIndex.next(bar.close),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0, 1, -1]);

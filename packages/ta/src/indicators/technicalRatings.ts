@@ -24,11 +24,7 @@ export type TechnicalRatingsOutput = {
 
 /** What a rating says, as TradingView's `ratingStatus` names it. */
 export type TechnicalRatingStatus =
-  | "strongSell"
-  | "sell"
-  | "neutral"
-  | "buy"
-  | "strongBuy";
+  "strongSell" | "sell" | "neutral" | "buy" | "strongBuy";
 
 export type TechnicalRatingsBar = Pick<
   Candle,

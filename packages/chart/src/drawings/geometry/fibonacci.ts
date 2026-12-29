@@ -975,12 +975,10 @@ function speedResistanceFan(
     const price = vb + (va - vb) * coeffOf(entry.level.coeff);
     return { ...entry, at: { x: b.x, y: frame.valueToY(price) } };
   });
-  const timeTargets = levels.map(
-    (entry): FanTarget => ({
-      ...entry,
-      at: { x: b.x + (a.x - b.x) * coeffOf(entry.level.coeff), y: b.y },
-    })
-  );
+  const timeTargets = levels.map((entry): FanTarget => ({
+    ...entry,
+    at: { x: b.x + (a.x - b.x) * coeffOf(entry.level.coeff), y: b.y },
+  }));
   const stroke = (level: DrawingLevel) =>
     levelStroke(level.color, properties.levelsStroke);
 

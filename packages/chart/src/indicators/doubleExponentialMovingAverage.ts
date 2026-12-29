@@ -16,10 +16,8 @@ registerIndicator<DoubleExponentialMovingAverageValue, number>({
     const params = indicator.calcParams;
     const source = calcSource(params, 1, "close");
     const dema = new DoubleExponentialMovingAverage(calcParam(params, 0, 9));
-    return dataList.map(
-      (bar): DoubleExponentialMovingAverageValue => ({
-        dema: dema.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): DoubleExponentialMovingAverageValue => ({
+      dema: dema.next(barSource(bar, source)),
+    }));
   },
 });

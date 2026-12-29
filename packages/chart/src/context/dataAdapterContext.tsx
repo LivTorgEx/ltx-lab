@@ -40,7 +40,6 @@ export function useSubscribeTrade(): KLineChartSubscribeTrade | undefined {
 }
 
 export function useSubscribeMarketDecision():
-  | KLineChartSubscribeMarketDecision
-  | undefined {
+  KLineChartSubscribeMarketDecision | undefined {
   return useKLineChartDataAdapter().subscribeMarketDecision;
 }

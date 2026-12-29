@@ -11,10 +11,8 @@ registerIndicator<AccumulationDistributionValue, number>({
   figures: [{ key: "ad", title: "Accumulation/distribution: ", type: "line" }],
   calc: (dataList) => {
     const accumulationDistribution = new AccumulationDistribution();
-    return dataList.map(
-      (bar): AccumulationDistributionValue => ({
-        ad: accumulationDistribution.next(bar),
-      })
-    );
+    return dataList.map((bar): AccumulationDistributionValue => ({
+      ad: accumulationDistribution.next(bar),
+    }));
   },
 });

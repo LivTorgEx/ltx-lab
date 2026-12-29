@@ -188,15 +188,13 @@ export function cyclePrimitives(
         : [];
       return [
         ...fills,
-        ...arcs.map(
-          ({ arc, points }): DrawingPrimitive => ({
-            kind: "polyline",
-            key: `arc:${arc.index}`,
-            points,
-            stroke: properties.stroke,
-            events: true,
-          })
-        ),
+        ...arcs.map(({ arc, points }): DrawingPrimitive => ({
+          kind: "polyline",
+          key: `arc:${arc.index}`,
+          points,
+          stroke: properties.stroke,
+          events: true,
+        })),
       ];
     }
     case "sineLine":

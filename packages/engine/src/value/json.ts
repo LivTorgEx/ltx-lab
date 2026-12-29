@@ -12,12 +12,7 @@ import { NULL_VALUE, booleanValue, stringValue } from "./value";
 import type { Value } from "./value";
 
 export type JsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | JsonValue[]
-  | JsonObject;
+  null | boolean | number | string | JsonValue[] | JsonObject;
 
 export type JsonObject = { [key: string]: JsonValue };
 

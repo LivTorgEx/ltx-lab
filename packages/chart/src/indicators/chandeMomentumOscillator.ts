@@ -22,11 +22,9 @@ registerIndicator<ChandeMomentumOscillatorValue, number>({
     const chandeMomentumOscillator = new ChandeMomentumOscillator(
       calcParam(params, 0, 9)
     );
-    return dataList.map(
-      (bar): ChandeMomentumOscillatorValue => ({
-        cmo: chandeMomentumOscillator.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): ChandeMomentumOscillatorValue => ({
+      cmo: chandeMomentumOscillator.next(barSource(bar, source)),
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

@@ -14,11 +14,9 @@ registerIndicator<NetVolumeValue, number>({
   figures: [{ key: "delta", title: "Net volume: ", type: "line" }],
   calc: (dataList) => {
     const volume = new UpDownVolume();
-    return dataList.map(
-      (bar): NetVolumeValue => ({
-        delta: volume.next(upDownBar(bar)).delta,
-      })
-    );
+    return dataList.map((bar): NetVolumeValue => ({
+      delta: volume.next(upDownBar(bar)).delta,
+    }));
   },
   draw: (params) => {
     drawLevels(params, [0]);

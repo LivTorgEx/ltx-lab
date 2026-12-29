@@ -47,11 +47,9 @@ registerIndicator<PivotPointsStandardValue, number>({
       interval,
       lastBarClosed: lastBarClosed(dataList),
     });
-    return dataList.map(
-      (_, index): PivotPointsStandardValue => ({
-        sets: index === dataList.length - 1 ? sets : undefined,
-      })
-    );
+    return dataList.map((_, index): PivotPointsStandardValue => ({
+      sets: index === dataList.length - 1 ? sets : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

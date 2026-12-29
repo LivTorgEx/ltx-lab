@@ -20,15 +20,13 @@ import {
  */
 export function lockMenuItems(session: DrawingSession): ActionMenuEntry[] {
   const drawings = session.drawingsSettings;
-  return DRAWING_LOCK_OPTIONS.map(
-    (option): ActionMenuEntry => ({
-      kind: "checkbox",
-      id: option,
-      label: DRAWING_LOCK_LABELS[option],
-      checked: lockOptionOn(drawings, option),
-      onCheckedChange: () => session.toggleLock(option),
-    })
-  );
+  return DRAWING_LOCK_OPTIONS.map((option): ActionMenuEntry => ({
+    kind: "checkbox",
+    id: option,
+    label: DRAWING_LOCK_LABELS[option],
+    checked: lockOptionOn(drawings, option),
+    onCheckedChange: () => session.toggleLock(option),
+  }));
 }
 
 /**

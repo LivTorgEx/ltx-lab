@@ -298,10 +298,7 @@ function sizedChoice<V extends string>(
 // --- Shared field groups ---------------------------------------------------------------
 
 type CandleType =
-  | "candles"
-  | "hollow_candles"
-  | "volume_candles"
-  | "heikin_ashi";
+  "candles" | "hollow_candles" | "volume_candles" | "heikin_ashi";
 
 const PREVIOUS_CLOSE_LABEL = "Color bars based on previous close";
 
@@ -316,11 +313,10 @@ function candlePartField(
     label,
     get: (styles) => styles[chartType][part],
     set: (styles, value) =>
-      update(
-        styles,
-        chartType,
-        (current): ChartCandleTypeStyle => ({ ...current, [part]: value })
-      ),
+      update(styles, chartType, (current): ChartCandleTypeStyle => ({
+        ...current,
+        [part]: value,
+      })),
   };
 }
 
@@ -421,11 +417,7 @@ function projectionFields(chartType: ProjectionType): SymbolTabField[] {
 }
 
 type UpDownType =
-  | "bars"
-  | "columns"
-  | "line_break"
-  | "kagi"
-  | "point_and_figure";
+  "bars" | "columns" | "line_break" | "kagi" | "point_and_figure";
 
 function upDownFields(
   chartType: UpDownType,
@@ -797,11 +789,7 @@ function highLowFields(): SymbolTabField[] {
 
 function footprintFields(): SymbolTabField[] {
   type Flag =
-    | "gradient"
-    | "unfinishedAuction"
-    | "poc"
-    | "summaryInfo"
-    | "ignoreZeros";
+    "gradient" | "unfinishedAuction" | "poc" | "summaryInfo" | "ignoreZeros";
   const flag = (id: Flag, label: string) =>
     toggle(
       id,
@@ -1088,11 +1076,7 @@ function tpoFields(): SymbolTabField[] {
 
 function sessionProfileFields(): SymbolTabField[] {
   type Flag =
-    | "extendPocVaRight"
-    | "vahVal"
-    | "developingPoc"
-    | "developingVa"
-    | "values";
+    "extendPocVaRight" | "vahVal" | "developingPoc" | "developingVa" | "values";
   const flag = (id: Flag, label: string) =>
     toggle(
       id,
@@ -1211,20 +1195,16 @@ function sessionProfileFields(): SymbolTabField[] {
     paint("valueAreaDown", "Value area down"),
     paint("pocColor", "POC color"),
     // The profile sits on candles drawn with the Candles settings.
-    ...candleFields("candles", true).map(
-      (field): SymbolTabField => ({ ...field, id: `candles.${field.id}` })
-    ),
+    ...candleFields("candles", true).map((field): SymbolTabField => ({
+      ...field,
+      id: `candles.${field.id}`,
+    })),
   ];
 }
 
 function renkoFields(): SymbolTabField[] {
   type Paint =
-    | "up"
-    | "down"
-    | "borderUp"
-    | "borderDown"
-    | "wickUp"
-    | "wickDown";
+    "up" | "down" | "borderUp" | "borderDown" | "wickUp" | "wickDown";
   const paint = (id: Paint, label: string) =>
     color(
       id,

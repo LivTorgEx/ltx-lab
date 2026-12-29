@@ -2047,11 +2047,7 @@ export type LegacyDrawing =
     })
   | (LegacyDrawingBase & {
       tool:
-        | "trendLine"
-        | "ray"
-        | "horizontalRay"
-        | "rectangle"
-        | "fibRetracement";
+        "trendLine" | "ray" | "horizontalRay" | "rectangle" | "fibRetracement";
       points: DrawingPoints2;
     });
 

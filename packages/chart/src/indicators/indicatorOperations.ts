@@ -106,9 +106,7 @@ export type IndicatorOperationsOptions = {
 
 /** Where a new indicator goes: the price pane, a new pane at the bottom, or a given pane. */
 export type IndicatorPlacement =
-  | { kind: "candle" }
-  | { kind: "new" }
-  | { kind: "pane"; paneId: string };
+  { kind: "candle" } | { kind: "new" } | { kind: "pane"; paneId: string };
 
 export type IndicatorCreateInput = {
   indicator: IndicatorCreate;
@@ -120,10 +118,7 @@ export type IndicatorCreateInput = {
 
 /** Legend More → Move to. */
 export type IndicatorPaneMove =
-  | "pane_above"
-  | "pane_below"
-  | "new_pane_above"
-  | "new_pane_below";
+  "pane_above" | "pane_below" | "new_pane_above" | "new_pane_below";
 
 /** Legend More → Visual order. */
 export type IndicatorVisualOrder = "front" | "back";

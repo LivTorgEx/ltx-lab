@@ -83,30 +83,26 @@ export function SettingsTemplateMenu({ draft, onApply, onNotice }: Props) {
   if (templates.length > 0) {
     items.push(
       { kind: "separator", id: "templates_separator" },
-      ...templates.map(
-        (template, index): ActionMenuEntry => ({
-          kind: "action",
-          id: `template_${index}`,
-          label: template.name,
-          onSelect: () => onApply(template.appearance),
-        })
-      ),
+      ...templates.map((template, index): ActionMenuEntry => ({
+        kind: "action",
+        id: `template_${index}`,
+        label: template.name,
+        onSelect: () => onApply(template.appearance),
+      })),
       { kind: "separator", id: "remove_separator" },
       {
         kind: "submenu",
         id: "remove",
         label: "Remove template",
-        items: templates.map(
-          (template, index): ActionMenuEntry => ({
-            kind: "action",
-            id: `remove_${index}`,
-            label: template.name,
-            tone: "danger",
-            onSelect: () => {
-              update((saved) => withoutSettingsTemplate(saved, template.name));
-            },
-          })
-        ),
+        items: templates.map((template, index): ActionMenuEntry => ({
+          kind: "action",
+          id: `remove_${index}`,
+          label: template.name,
+          tone: "danger",
+          onSelect: () => {
+            update((saved) => withoutSettingsTemplate(saved, template.name));
+          },
+        })),
       }
     );
   }

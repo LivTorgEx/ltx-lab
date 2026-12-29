@@ -353,14 +353,12 @@ function definitionItem(
 /** The Cursors fly-out: the cursors, the eraser and the values tooltip toggle. */
 function cursorRows(): DrawingFlyoutRow[] {
   return [
-    ...CHART_DRAWING_CURSORS.map(
-      (cursor): DrawingFlyoutRow => ({
-        kind: "item",
-        id: toolbarItemKey({ kind: "cursor", cursor }),
-        item: { kind: "cursor", cursor },
-        disabledReason: null,
-      })
-    ),
+    ...CHART_DRAWING_CURSORS.map((cursor): DrawingFlyoutRow => ({
+      kind: "item",
+      id: toolbarItemKey({ kind: "cursor", cursor }),
+      item: { kind: "cursor", cursor },
+      disabledReason: null,
+    })),
     { kind: "separator", id: "separator-eraser" },
     {
       kind: "item",

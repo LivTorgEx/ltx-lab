@@ -58,14 +58,12 @@ registerIndicator<WilliamsAlligatorValue, number>({
     const rows = dataList.map((bar) =>
       alligator.next((bar.high + bar.low) / 2)
     );
-    return rows.map(
-      (row, index): WilliamsAlligatorValue => ({
-        ...row,
-        shiftedJaw: rows[index - jawOffset]?.jaw,
-        shiftedTeeth: rows[index - teethOffset]?.teeth,
-        shiftedLips: rows[index - lipsOffset]?.lips,
-      })
-    );
+    return rows.map((row, index): WilliamsAlligatorValue => ({
+      ...row,
+      shiftedJaw: rows[index - jawOffset]?.jaw,
+      shiftedTeeth: rows[index - teethOffset]?.teeth,
+      shiftedLips: rows[index - lipsOffset]?.lips,
+    }));
   },
   draw: (params) => {
     const result = params.indicator.result;

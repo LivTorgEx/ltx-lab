@@ -3,10 +3,7 @@ import { lineTextFields } from "./linesFields";
 
 /** The FORECASTING tools besides the positions (the Simulation forecast is transient). */
 export type ForecastingTool =
-  | "positionForecast"
-  | "barsPattern"
-  | "ghostFeed"
-  | "sector";
+  "positionForecast" | "barsPattern" | "ghostFeed" | "sector";
 
 /**
  * Position forecast (TradingView docs): Style the line and the source, target, success,

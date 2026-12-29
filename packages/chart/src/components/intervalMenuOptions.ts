@@ -245,12 +245,10 @@ export function intervalMenu(input: IntervalMenuInput): IntervalMenu {
   const values = normalizeIntervals(
     buildable(input, input.current) ? [...shown, input.current] : shown
   );
-  const options = values.map(
-    (seconds): IntervalOption => ({
-      ...intervalEntry(seconds, input.isTimeframeAllowed),
-      group: intervalGroup(seconds),
-    })
-  );
+  const options = values.map((seconds): IntervalOption => ({
+    ...intervalEntry(seconds, input.isTimeframeAllowed),
+    group: intervalGroup(seconds),
+  }));
   const favorites = normalizeIntervals(input.favoriteTimeframes)
     .filter((seconds) => shown.includes(seconds))
     .map(intervalValue);

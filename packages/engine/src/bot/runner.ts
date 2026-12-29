@@ -166,16 +166,15 @@ function failure(handler: BotHandlerRef, error: EngineError): BotRunFailure {
 
 function notesOf(effects: ProgramEffects): BotRunNote[] {
   return [
-    ...effects.alerts.map(
-      (alert): BotRunNote => ({
-        kind: "alert",
-        severity: alert.severity,
-        message: alert.message,
-      })
-    ),
-    ...effects.reports.map(
-      (report): BotRunNote => ({ kind: "report", payload: toJson(report) })
-    ),
+    ...effects.alerts.map((alert): BotRunNote => ({
+      kind: "alert",
+      severity: alert.severity,
+      message: alert.message,
+    })),
+    ...effects.reports.map((report): BotRunNote => ({
+      kind: "report",
+      payload: toJson(report),
+    })),
   ];
 }
 

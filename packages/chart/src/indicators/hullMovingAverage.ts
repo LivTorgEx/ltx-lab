@@ -16,10 +16,8 @@ registerIndicator<HullMovingAverageValue, number>({
     const params = indicator.calcParams;
     const source = calcSource(params, 1, "close");
     const hma = new HullMovingAverage(calcParam(params, 0, 9));
-    return dataList.map(
-      (bar): HullMovingAverageValue => ({
-        hma: hma.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): HullMovingAverageValue => ({
+      hma: hma.next(barSource(bar, source)),
+    }));
   },
 });

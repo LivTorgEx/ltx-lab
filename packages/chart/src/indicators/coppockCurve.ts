@@ -18,8 +18,8 @@ registerIndicator<CoppockCurveValue, number>({
       calcParam(params, 1, 14),
       calcParam(params, 2, 11)
     );
-    return dataList.map(
-      (bar): CoppockCurveValue => ({ curve: coppockCurve.next(bar.close) })
-    );
+    return dataList.map((bar): CoppockCurveValue => ({
+      curve: coppockCurve.next(bar.close),
+    }));
   },
 });

@@ -2,15 +2,7 @@ import { zonedDateTime, zonedTimeToUtc } from "./timeZones";
 
 /** The date range buttons of the bottom toolbar, in TradingView's order. */
 export type DateRangeId =
-  | "1D"
-  | "5D"
-  | "1M"
-  | "3M"
-  | "6M"
-  | "YTD"
-  | "1Y"
-  | "5Y"
-  | "All";
+  "1D" | "5D" | "1M" | "3M" | "6M" | "YTD" | "1Y" | "5Y" | "All";
 
 /** How far back a range starts from now, in the chart's time zone. */
 export type DateRangeSpan =

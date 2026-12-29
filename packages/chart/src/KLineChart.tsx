@@ -855,34 +855,37 @@ export function KLineChart({
   }, [queryClient, tokenSymbolKey, tokenPricePrecision, themeMode]);
 
   // The synced lines follow another chart's crosshair. `null` (the pointer left that chart) and
-  // this chart's own crosshair draw none.
-  useEffect(() => {
-    if (syncedTimestamp === undefined) {
-      return;
-    }
-
+  // this chart's own crosshair draw none. Another settings name or symbol clears them, the
+  // edited indicator and the locked cursor line, also when the synced crosshair changes in the
+  // same render. Set while rendering, when one of these props changes.
+  const [cursorSource, setCursorSource] = useState({
+    syncedTimestamp,
+    chartSettingName,
+    tokenSymbolKey,
+  });
+  if (
+    cursorSource.syncedTimestamp !== syncedTimestamp ||
+    cursorSource.chartSettingName !== chartSettingName ||
+    cursorSource.tokenSymbolKey !== tokenSymbolKey
+  ) {
+    setCursorSource({ syncedTimestamp, chartSettingName, tokenSymbolKey });
     if (
-      syncedTimestamp === null ||
-      syncedTimestamp.source === chartSettingName
+      cursorSource.chartSettingName !== chartSettingName ||
+      cursorSource.tokenSymbolKey !== tokenSymbolKey
     ) {
       setCursorTime(undefined);
       setCursorPrice(undefined);
-      return;
+      setEditIndicatorId(null);
+      setLockedTime(null);
+    } else if (syncedTimestamp !== undefined) {
+      const synced =
+        syncedTimestamp !== null && syncedTimestamp.source !== chartSettingName
+          ? syncedTimestamp
+          : null;
+      setCursorTime(synced?.timestamp);
+      setCursorPrice(synced?.price ?? undefined);
     }
-
-    const price = syncedTimestamp.price ?? undefined;
-    setCursorTime((prev) =>
-      prev === syncedTimestamp.timestamp ? prev : syncedTimestamp.timestamp
-    );
-    setCursorPrice((prev) => (prev === price ? prev : price));
-  }, [chartSettingName, syncedTimestamp]);
-
-  useEffect(() => {
-    setCursorTime(undefined);
-    setCursorPrice(undefined);
-    setEditIndicatorId(null);
-    setLockedTime(null);
-  }, [chartSettingName, tokenSymbolKey]);
+  }
 
   useEffect(() => {
     chartRef.current?.setPeriod(convertTimeframeToPeriod(timeframe));

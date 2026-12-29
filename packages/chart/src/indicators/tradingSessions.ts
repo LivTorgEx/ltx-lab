@@ -49,11 +49,9 @@ registerIndicator<TradingSessionsValue, number>({
             ...box,
             color: enabled[box.session]?.index ?? box.session,
           }));
-    return dataList.map(
-      (_, index): TradingSessionsValue => ({
-        boxes: index === dataList.length - 1 ? boxes : undefined,
-      })
-    );
+    return dataList.map((_, index): TradingSessionsValue => ({
+      boxes: index === dataList.length - 1 ? boxes : undefined,
+    }));
   },
   draw: (params) => {
     const { ctx, chart, indicator, bounding, xAxis, yAxis } = params;

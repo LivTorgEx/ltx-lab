@@ -91,21 +91,19 @@ export function textBoxPrimitives(input: TextBoxInput): DrawingPrimitive[] {
             events: false,
           },
         ];
-  const texts = rows.map(
-    (row, index): DrawingPrimitive => ({
-      kind: "text",
-      key: `${input.key}:${index}`,
-      at: { x: x + width / 2, y: y + TEXT_BOX_PADDING + index * rowHeight },
-      text: row,
-      style: input.style,
-      align: "center",
-      baseline: "top",
-      background: null,
-      border: null,
-      padding: 0,
-      events: false,
-    })
-  );
+  const texts = rows.map((row, index): DrawingPrimitive => ({
+    kind: "text",
+    key: `${input.key}:${index}`,
+    at: { x: x + width / 2, y: y + TEXT_BOX_PADDING + index * rowHeight },
+    text: row,
+    style: input.style,
+    align: "center",
+    baseline: "top",
+    background: null,
+    border: null,
+    padding: 0,
+    events: false,
+  }));
   return [...background, ...texts];
 }
 

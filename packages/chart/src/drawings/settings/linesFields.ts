@@ -98,14 +98,12 @@ const SEGMENT_STYLE: readonly DrawingField[] = [
       ["distance", "Distance"],
       ["angle", "Angle"],
     ] as const
-  ).map(
-    ([key, label]): DrawingField => ({
-      kind: "toggle",
-      path: ["stats", key],
-      label,
-      section: "Stats",
-    })
-  ),
+  ).map(([key, label]): DrawingField => ({
+    kind: "toggle",
+    path: ["stats", key],
+    label,
+    section: "Stats",
+  })),
   {
     kind: "choice",
     path: ["statsPosition"],

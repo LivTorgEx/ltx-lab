@@ -27,9 +27,7 @@ import {
 
 /** The trend tools of the CHANNELS section. */
 export type ChannelSectionTool =
-  | "parallelChannel"
-  | "regressionTrend"
-  | ChannelTool;
+  "parallelChannel" | "regressionTrend" | ChannelTool;
 
 type Line = [Coordinate, Coordinate];
 

@@ -10,8 +10,8 @@ registerIndicator<BalanceOfPowerValue, number>({
   figures: [{ key: "bop", title: "BOP: ", type: "line" }],
   calc: (dataList) => {
     const balanceOfPower = new BalanceOfPower();
-    return dataList.map(
-      (bar): BalanceOfPowerValue => ({ bop: balanceOfPower.next(bar) })
-    );
+    return dataList.map((bar): BalanceOfPowerValue => ({
+      bop: balanceOfPower.next(bar),
+    }));
   },
 });

@@ -138,9 +138,7 @@ const ORDER_LINE_LABEL = "order_line_label";
  * (`holdLineUnderOrderLabel`).
  */
 const ORDER_MOVE_EVENTS: (
-  | "onPressedMoveStart"
-  | "onPressedMoving"
-  | "onPressedMoveEnd"
+  "onPressedMoveStart" | "onPressedMoving" | "onPressedMoveEnd"
 )[] = ["onPressedMoveStart", "onPressedMoving", "onPressedMoveEnd"] as const;
 /**
  * The events the label of an open or trigger order line that cannot be dragged does not take:

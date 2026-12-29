@@ -19,8 +19,8 @@ registerIndicator<ArnaudLegouxMovingAverageValue, number>({
       calcParam(params, 1, 0.85),
       calcParam(params, 2, 6)
     );
-    return dataList.map(
-      (bar): ArnaudLegouxMovingAverageValue => ({ alma: alma.next(bar.close) })
-    );
+    return dataList.map((bar): ArnaudLegouxMovingAverageValue => ({
+      alma: alma.next(bar.close),
+    }));
   },
 });

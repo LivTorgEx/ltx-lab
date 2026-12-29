@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { Chart, Nullable } from "klinecharts";
 
 import { useChart } from "../context/chart";
 import { UndoContext, type UndoHistory } from "./undoContext";
@@ -25,6 +26,12 @@ type Props = {
   children: ReactNode;
 };
 
+/** An undo stack and the chart its entries were recorded on. */
+type ChartUndoStack = {
+  chart: Nullable<Chart>;
+  stack: UndoStack;
+};
+
 /**
  * The undo history of one chart. A change pushed while an Undo or Redo runs is the undo
  * itself writing its state back, so it is not recorded. A new chart in `ChartContext` (a
@@ -33,23 +40,35 @@ type Props = {
  */
 export function UndoProvider({ children }: Props) {
   const chart = useChart();
-  const stackRef = useRef<UndoStack>(EMPTY_UNDO_STACK);
+  const stackRef = useRef<ChartUndoStack>({
+    chart,
+    stack: EMPTY_UNDO_STACK,
+  });
   const applyingRef = useRef(false);
-  const [stack, setStack] = useState<UndoStack>(EMPTY_UNDO_STACK);
+  const [shown, setShown] = useState<ChartUndoStack>({
+    chart,
+    stack: EMPTY_UNDO_STACK,
+  });
+  // A stack recorded on another chart shows as empty from the render the chart changes in.
+  if (shown.chart !== chart) {
+    setShown({ chart, stack: EMPTY_UNDO_STACK });
+  }
+  const stack = shown.stack;
 
   const commit = useCallback((next: UndoStack) => {
-    stackRef.current = next;
-    setStack(next);
+    stackRef.current = { chart: stackRef.current.chart, stack: next };
+    setShown(stackRef.current);
   }, []);
 
+  // From this effect on, Push, Undo and Redo work on the new chart's empty stack.
   useEffect(() => {
-    commit(EMPTY_UNDO_STACK);
-  }, [chart, commit]);
+    stackRef.current = { chart, stack: EMPTY_UNDO_STACK };
+  }, [chart]);
 
   const push = useCallback(
     (entry: UndoEntry) => {
       if (!applyingRef.current) {
-        commit(pushUndo(stackRef.current, entry));
+        commit(pushUndo(stackRef.current.stack, entry));
       }
     },
     [commit]
@@ -72,11 +91,11 @@ export function UndoProvider({ children }: Props) {
   );
 
   const undo = useCallback(
-    () => apply(undoStep(stackRef.current), (entry) => entry.undo()),
+    () => apply(undoStep(stackRef.current.stack), (entry) => entry.undo()),
     [apply]
   );
   const redo = useCallback(
-    () => apply(redoStep(stackRef.current), (entry) => entry.redo()),
+    () => apply(redoStep(stackRef.current.stack), (entry) => entry.redo()),
     [apply]
   );
 

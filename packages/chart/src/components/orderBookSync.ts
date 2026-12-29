@@ -64,15 +64,13 @@ export function orderBookLines(book: OrderBook | null): OrderBookLine[] {
     side: OrderBookLine["side"],
     levels: readonly MarketDecisionOrderBookLevel[]
   ) =>
-    levels.map(
-      (level, index): OrderBookLine => ({
-        id: `order_book_${side}_${index}`,
-        side,
-        price: level.price,
-        timeStart: level.time_start,
-        label: orderBookLabelText(level),
-      })
-    );
+    levels.map((level, index): OrderBookLine => ({
+      id: `order_book_${side}_${index}`,
+      side,
+      price: level.price,
+      timeStart: level.time_start,
+      label: orderBookLabelText(level),
+    }));
   return [...sideLines("ask", book.asks), ...sideLines("bid", book.bids)];
 }
 

@@ -16,10 +16,8 @@ registerIndicator<SmoothedMovingAverageValue, number>({
     const params = indicator.calcParams;
     const source = calcSource(params, 1, "close");
     const smma = new SmoothedMovingAverage(calcParam(params, 0, 7));
-    return dataList.map(
-      (bar): SmoothedMovingAverageValue => ({
-        smma: smma.next(barSource(bar, source)),
-      })
-    );
+    return dataList.map((bar): SmoothedMovingAverageValue => ({
+      smma: smma.next(barSource(bar, source)),
+    }));
   },
 });

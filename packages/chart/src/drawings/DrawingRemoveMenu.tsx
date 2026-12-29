@@ -45,15 +45,13 @@ export function removeMenuItems(session: DrawingSession): ActionMenuEntry[] {
   const indicators = session.indicatorCount;
   const removes = removable(session);
   return [
-    ...REMOVE_ROWS.map(
-      (kind): ActionMenuEntry => ({
-        kind: "action",
-        id: kind,
-        label: removeObjectsLabel(kind, drawings, indicators),
-        disabled: !removes[kind],
-        onSelect: () => session.removeObjects(kind),
-      })
-    ),
+    ...REMOVE_ROWS.map((kind): ActionMenuEntry => ({
+      kind: "action",
+      id: kind,
+      label: removeObjectsLabel(kind, drawings, indicators),
+      disabled: !removes[kind],
+      onSelect: () => session.removeObjects(kind),
+    })),
     { kind: "separator", id: "separator-always-remove-locked" },
     {
       kind: "toggle",

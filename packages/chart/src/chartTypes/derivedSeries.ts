@@ -332,8 +332,7 @@ export function derivedApplyPlan(
  * older ones are prepended (`elements`); otherwise the chart is re-initialised from memory.
  */
 export type DerivedPrependPlan =
-  | { kind: "prepend"; elements: KLineData[] }
-  | { kind: "reinit" };
+  { kind: "prepend"; elements: KLineData[] } | { kind: "reinit" };
 
 export function derivedPrependPlan(
   applied: readonly KLineData[],

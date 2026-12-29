@@ -503,26 +503,24 @@ export function priceScaleMenuItems(
       onCheckedChange: (invert) => actions.change({ kind: "invert", invert }),
     },
     { kind: "separator", id: "modes_separator" },
-    ...PRICE_SCALE_MODES.map(
-      (item): ActionMenuEntry => ({
-        kind: "radio",
-        id: `mode_${item}`,
-        label: PRICE_SCALE_LABELS[item],
-        shortcut:
-          item === "percent"
-            ? state.shortcut("percent_scale")
-            : item === "log"
-              ? state.shortcut("log_scale")
-              : undefined,
-        checked: item === mode,
-        disabled: compareActive && item !== "percent",
-        description:
-          compareActive && item !== "percent"
-            ? COMPARE_PERCENT_REASON
+    ...PRICE_SCALE_MODES.map((item): ActionMenuEntry => ({
+      kind: "radio",
+      id: `mode_${item}`,
+      label: PRICE_SCALE_LABELS[item],
+      shortcut:
+        item === "percent"
+          ? state.shortcut("percent_scale")
+          : item === "log"
+            ? state.shortcut("log_scale")
             : undefined,
-        onSelect: () => actions.change({ kind: "mode", mode: item }),
-      })
-    ),
+      checked: item === mode,
+      disabled: compareActive && item !== "percent",
+      description:
+        compareActive && item !== "percent"
+          ? COMPARE_PERCENT_REASON
+          : undefined,
+      onSelect: () => actions.change({ kind: "mode", mode: item }),
+    })),
     { kind: "separator", id: "position_separator" },
     {
       kind: "action",

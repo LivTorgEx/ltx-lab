@@ -28,10 +28,8 @@ registerIndicator<SmiErgodicOscillatorValue, number>({
       calcParam(params, 1, 5),
       calcParam(params, 2, 5)
     );
-    return dataList.map(
-      (bar): SmiErgodicOscillatorValue => ({
-        osc: smi.next(bar.close).oscillator,
-      })
-    );
+    return dataList.map((bar): SmiErgodicOscillatorValue => ({
+      osc: smi.next(bar.close).oscillator,
+    }));
   },
 });

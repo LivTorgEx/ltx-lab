@@ -14,12 +14,7 @@ export type KLineChartNotice =
 
 /** What the drawing storage was doing when it failed. */
 export type DrawingStorageOperation =
-  | "load"
-  | "save"
-  | "remove"
-  | "templates"
-  | "preferences"
-  | "image";
+  "load" | "save" | "remove" | "templates" | "preferences" | "image";
 
 /**
  * A drawing storage read or write that failed (`onDrawingStorageError`). The drawings on the

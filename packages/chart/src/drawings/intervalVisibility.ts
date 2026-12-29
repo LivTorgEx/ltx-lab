@@ -15,8 +15,7 @@ export type IntervalUnit = keyof typeof INTERVAL_UNIT_LIMITS;
  * minute to weeks) or a number of months.
  */
 export type VisibilityInterval =
-  | { kind: "time"; seconds: number }
-  | { kind: "months"; count: number };
+  { kind: "time"; seconds: number } | { kind: "months"; count: number };
 
 /** The unit and count of a time or month interval. */
 export type IntervalUnitCount = { unit: IntervalUnit; count: number };
@@ -108,10 +107,7 @@ export function visibleOnAllIntervals(visibility: IntervalVisibility): boolean {
  * unverified).
  */
 export type IntervalVisibilityPreset =
-  | "current_and_above"
-  | "current_and_below"
-  | "current_only"
-  | "all";
+  "current_and_above" | "current_and_below" | "current_only" | "all";
 
 export const INTERVAL_VISIBILITY_PRESET_LABELS: Readonly<
   Record<IntervalVisibilityPreset, string>

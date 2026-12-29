@@ -17,10 +17,8 @@ registerIndicator<SimpleMovingAverageOutput, number>({
     const [periodK] = indicator.calcParams;
     const nextSMA = new SimpleMovingAverage(periodK);
 
-    return kLineDataList.map(
-      (kLineData): SimpleMovingAverageOutput => ({
-        sma: nextSMA.next(kLineData.close),
-      })
-    );
+    return kLineDataList.map((kLineData): SimpleMovingAverageOutput => ({
+      sma: nextSMA.next(kLineData.close),
+    }));
   },
 });

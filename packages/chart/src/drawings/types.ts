@@ -25,18 +25,10 @@ export type ChartDrawingPoint = { timestamp: number; value: number };
 
 /** Trend tools drawn as a segment between two points (and the Arrow of Geometric shapes). */
 export type SegmentTool =
-  | "trendLine"
-  | "ray"
-  | "infoLine"
-  | "extendedLine"
-  | "trendAngle"
-  | "arrow";
+  "trendLine" | "ray" | "infoLine" | "extendedLine" | "trendAngle" | "arrow";
 /** Lines through one point. */
 export type LevelLineTool =
-  | "horizontalLine"
-  | "horizontalRay"
-  | "verticalLine"
-  | "crossLine";
+  "horizontalLine" | "horizontalRay" | "verticalLine" | "crossLine";
 export type ChannelTool = "flatTopBottom" | "disjointChannel";
 export type PitchforkTool =
   | "pitchfork"
@@ -62,31 +54,22 @@ export type PatternFourPointTool = "abcdPattern" | "trianglePattern";
 export type PatternFivePointTool = "xabcdPattern" | "cypherPattern";
 export type PatternSevenPointTool = "headAndShoulders" | "threeDrives";
 export type PatternTool =
-  | PatternFourPointTool
-  | PatternFivePointTool
-  | PatternSevenPointTool;
+  PatternFourPointTool | PatternFivePointTool | PatternSevenPointTool;
 export type ElliottFourPointTool = "elliottCorrection" | "elliottDoubleCombo";
 export type ElliottSixPointTool =
-  | "elliottImpulse"
-  | "elliottTriangle"
-  | "elliottTripleCombo";
+  "elliottImpulse" | "elliottTriangle" | "elliottTripleCombo";
 export type ElliottTool = ElliottFourPointTool | ElliottSixPointTool;
 export type CycleTool = "cyclicLines" | "timeCycles" | "sineLine";
 export type PositionTool = "longPosition" | "shortPosition";
 export type VolumeProfileTool =
-  | "fixedRangeVolumeProfile"
-  | "anchoredVolumeProfile";
+  "fixedRangeVolumeProfile" | "anchoredVolumeProfile";
 export type RangeTool = "priceRange" | "dateRange" | "dateAndPriceRange";
 export type BrushTool = "brush" | "highlighter";
 export type ArrowMarkOnePointTool = "arrowMarkUp" | "arrowMarkDown";
 export type ArrowMarkTool = "arrowMarker" | ArrowMarkOnePointTool;
 export type ShapeTwoPointTool = "rectangle" | "circle";
 export type ShapeThreePointTool =
-  | "rotatedRectangle"
-  | "ellipse"
-  | "triangle"
-  | "arc"
-  | "curve";
+  "rotatedRectangle" | "ellipse" | "triangle" | "arc" | "curve";
 export type ShapeTool = ShapeTwoPointTool | ShapeThreePointTool | "doubleCurve";
 export type PathTool = "path" | "polyline";
 export type TextBlockOnePointTool =
@@ -137,8 +120,7 @@ export type DrawingTool =
 
 /** The pane a drawing is drawn on. `indicatorId` is `ChartSettingsIndicator.id`, never a pane id. */
 export type DrawingPane =
-  | { kind: "candle" }
-  | { kind: "indicator"; indicatorId: string };
+  { kind: "candle" } | { kind: "indicator"; indicatorId: string };
 
 /**
  * The charts a drawing shows on: every chart of the symbol (`global`, today's behaviour), the
@@ -372,12 +354,7 @@ export type PositionForecastProperties = {
 };
 
 export type BarsPatternMode =
-  | "hlBars"
-  | "ocBars"
-  | "lineOpen"
-  | "lineHigh"
-  | "lineLow"
-  | "lineClose";
+  "hlBars" | "ocBars" | "lineOpen" | "lineHigh" | "lineLow" | "lineClose";
 
 /** A copied bar, relative to the first copied open (prices divided by it). */
 export type BarsPatternBar = {
