@@ -1,0 +1,31 @@
+{
+  "name": "@ltx-lab/engine",
+  "version": "0.1.0",
+  "description": "QuantFlow language, runtime, `ta.*` bindings and bot-program runner in pure TypeScript.",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "private": false,
+  "peerDependencies": {
+    "@ltx-lab/ta": ">=0.1.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@ltx-lab/ta": "workspace:*"
+  },
+  "scripts": {
+    "test": "node --import tsx --test ../../scripts/run-tests.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LivTorgEx/ltx-lab.git",
+    "directory": "packages/engine"
+  },
+  "license": "MIT"
+}

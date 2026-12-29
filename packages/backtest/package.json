@@ -1,0 +1,34 @@
+{
+  "name": "@ltx-lab/backtest",
+  "version": "0.1.0",
+  "description": "Browser backtest runner (Web Worker) for QuantFlow bot programs.",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "private": false,
+  "peerDependencies": {
+    "@ltx-lab/engine": ">=0.1.0 <1.0.0",
+    "@ltx-lab/ta": ">=0.1.0 <1.0.0"
+  },
+  "devDependencies": {
+    "@ltx-lab/engine": "workspace:*",
+    "@ltx-lab/ta": "workspace:*"
+  },
+  "scripts": {
+    "test": "node --import tsx --test ../../scripts/run-tests.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LivTorgEx/ltx-lab.git",
+    "directory": "packages/backtest"
+  },
+  "license": "MIT"
+}

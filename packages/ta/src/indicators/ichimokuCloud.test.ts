@@ -1,0 +1,98 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { IchimokuCloud } from "./ichimokuCloud";
+import { BARS, round, U } from "./technicalsFixture.test";
+
+test("Ichimoku lines are Donchian midpoints", () => {
+  const indicator = new IchimokuCloud(2, 3, 5);
+  const rows = BARS.map((bar) => indicator.next(bar));
+  assert.deepEqual(round(rows.map((row) => row.conversion)), [
+    U,
+    10.375,
+    11.625,
+    12.25,
+    13.5,
+    13.75,
+    14.875,
+    16.125,
+    17.125,
+    17.875,
+    18,
+    17.5,
+    16.75,
+    16,
+    17.625,
+    19,
+    20.125,
+    19.5,
+    19.875,
+    20.625,
+  ]);
+  assert.deepEqual(round(rows.map((row) => row.base)), [
+    U,
+    U,
+    11.5,
+    11.625,
+    13.125,
+    13.625,
+    14,
+    16,
+    16.25,
+    17.375,
+    18,
+    17.5,
+    17.125,
+    16.625,
+    17.625,
+    17.875,
+    19.125,
+    19.5,
+    19.875,
+    20.5,
+  ]);
+  assert.deepEqual(round(rows.map((row) => row.leadingA)), [
+    U,
+    U,
+    11.5625,
+    11.9375,
+    13.3125,
+    13.6875,
+    14.4375,
+    16.0625,
+    16.6875,
+    17.625,
+    18,
+    17.5,
+    16.9375,
+    16.3125,
+    17.625,
+    18.4375,
+    19.625,
+    19.5,
+    19.875,
+    20.5625,
+  ]);
+  assert.deepEqual(round(rows.map((row) => row.leadingB)), [
+    U,
+    U,
+    U,
+    U,
+    12.375,
+    12.625,
+    13.5,
+    15,
+    15.25,
+    16.375,
+    16.625,
+    17.5,
+    17.125,
+    17,
+    17.625,
+    17.875,
+    18,
+    18,
+    19.5,
+    20.5,
+  ]);
+});
