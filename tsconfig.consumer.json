@@ -19,7 +19,8 @@
     "packages/ta/src",
     "packages/engine/src",
     "packages/backtest/src",
-    "packages/chart/src"
+    "packages/chart/src",
+    "packages/provider-client/src"
   ],
   "exclude": ["packages/*/src/**/*.test.ts"]
 }

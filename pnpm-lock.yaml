@@ -295,6 +295,8 @@ importers:
         specifier: workspace:*
         version: link:../ta
 
+  packages/provider-client: {}
+
   packages/ta: {}
 
 packages:

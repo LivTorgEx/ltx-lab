@@ -2,12 +2,13 @@
 
 Public monorepo for the LivTorgEx charting and browser-backtest stack:
 
-| Package             | Path                | What it is                                                                                                                                             |
-| ------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@ltx-lab/ta`       | `packages/ta`       | Technical-analysis library in pure TypeScript: indicator classes and bar types. No runtime dependencies, no DOM, no React, no klinecharts.             |
-| `@ltx-lab/engine`   | `packages/engine`   | QuantFlow language, runtime, `ta.*` bindings and bot-program runner in pure TypeScript. Uses `@ltx-lab/ta`. No runtime dependencies, no DOM, no React. |
-| `@ltx-lab/backtest` | `packages/backtest` | Browser backtest runner (Web Worker) that executes QuantFlow bot programs on candles. Uses `@ltx-lab/engine` and `@ltx-lab/ta`.                        |
-| `@ltx-lab/chart`    | `packages/chart`    | KLineChart React components, indicators and overlays. Indicator math from `@ltx-lab/ta`.                                                               |
+| Package                    | Path                       | What it is                                                                                                                                                                     |
+| -------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@ltx-lab/ta`              | `packages/ta`              | Technical-analysis library in pure TypeScript: indicator classes and bar types. No runtime dependencies, no DOM, no React, no klinecharts.                                     |
+| `@ltx-lab/engine`          | `packages/engine`          | QuantFlow language, runtime, `ta.*` bindings and bot-program runner in pure TypeScript. Uses `@ltx-lab/ta`. No runtime dependencies, no DOM, no React.                         |
+| `@ltx-lab/backtest`        | `packages/backtest`        | Browser backtest runner (Web Worker) that executes QuantFlow bot programs on candles. Uses `@ltx-lab/engine` and `@ltx-lab/ta`.                                                |
+| `@ltx-lab/chart`           | `packages/chart`           | KLineChart React components, indicators and overlays. Indicator math from `@ltx-lab/ta`.                                                                                       |
+| `@ltx-lab/provider-client` | `packages/provider-client` | Catalog-driven public WebSocket client for LivTorgEx provider APIs: public trades (with the market-data proxy fallback) and the order book. No runtime dependencies, no React. |
 
 The browser engine is an independent TypeScript implementation. It accepts the
 same QuantFlow programs as live bots (same grammar, annotations and function
@@ -26,14 +27,16 @@ Install them with pnpm as git subdirectory dependencies, all at the same ref:
   "@ltx-lab/chart": "github:LivTorgEx/ltx-lab#main::path:packages/chart",
   "@ltx-lab/ta": "github:LivTorgEx/ltx-lab#main::path:packages/ta",
   "@ltx-lab/engine": "github:LivTorgEx/ltx-lab#main::path:packages/engine",
-  "@ltx-lab/backtest": "github:LivTorgEx/ltx-lab#main::path:packages/backtest"
+  "@ltx-lab/backtest": "github:LivTorgEx/ltx-lab#main::path:packages/backtest",
+  "@ltx-lab/provider-client": "github:LivTorgEx/ltx-lab#main::path:packages/provider-client"
 }
 ```
 
 Workspace packages are peer dependencies of the packages that use them, so add
 them next to each other: `@ltx-lab/chart` needs `@ltx-lab/backtest` and
 `@ltx-lab/ta`; `@ltx-lab/engine` needs `@ltx-lab/ta`; `@ltx-lab/backtest`
-needs `@ltx-lab/engine` and `@ltx-lab/ta`.
+needs `@ltx-lab/engine` and `@ltx-lab/ta`. `@ltx-lab/provider-client` needs
+no other `@ltx-lab` package.
 
 ### Chart tools
 
