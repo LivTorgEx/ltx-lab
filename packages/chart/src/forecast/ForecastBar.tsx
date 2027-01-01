@@ -8,13 +8,17 @@ import {
   Tooltip,
 } from "@livtorgex/ui-kit";
 
+import { useChartControlTarget } from "../agent/useChartControlTarget";
 import { useChart } from "../context/chart";
 import { readChartTheme } from "../display/chartTheme";
 import type { DrawingStorageErrorHandler } from "../drawings/browserDrawingStorage";
 import { DrawingFieldControl } from "../drawings/DrawingFieldControl";
 import { toolbarItemIcon } from "../drawings/DrawingToolButton";
 import { useDrawingSession } from "../drawings/drawingSessionContext";
-import { applyTransientFields } from "../drawings/settings/fieldTypes";
+import {
+  applyTransientFields,
+  type DrawingFieldKey,
+} from "../drawings/settings/fieldTypes";
 import { FORECAST_FIELD_TABLES } from "../drawings/settings/forecastFields";
 import {
   FORECAST_LABEL,
@@ -25,7 +29,13 @@ import {
 } from "../drawings/toolbarGroups";
 import type { ChartDrawingToolbarItem } from "../drawings/types";
 import { useDrawingToolPreferences } from "../drawings/useDrawingToolPreferences";
-import { forecastFieldChange, forecastFieldValues } from "./forecastAnchors";
+import {
+  FORECAST_SWING_SIZE_KEY,
+  FORECAST_SWINGS_KEY,
+  FORECAST_VOLATILITY_KEY,
+  forecastFieldChange,
+  forecastFieldValues,
+} from "./forecastAnchors";
 import type { ChartForecastProps } from "./types";
 
 /** The item the Forecast button arms: the Forecast row of the Forecasting fly-out. */
@@ -54,6 +64,7 @@ type Props = {
  * the forecast's fields (`forecastFields.ts`, the same ones as the path's floating toolbar and
  * Settings → Inputs), which edit the same spec, and Clear, which removes the path (disabled
  * without one). Memoized: a chart render with the same props and drawing session leaves it out.
+ * The button, each field and Clear are the chart's controls an assistant points at.
  */
 export const ForecastBar = memo(function ForecastBar({
   forecast,
@@ -65,6 +76,11 @@ export const ForecastBar = memo(function ForecastBar({
   const chart = useChart();
   const theme = useMemo(() => readChartTheme(chart?.getDom() ?? null), [chart]);
   const { remember } = useDrawingToolPreferences(onStorageError);
+  const buttonTarget = useChartControlTarget("forecast.button");
+  const volatilityTarget = useChartControlTarget("forecast.volatility");
+  const swingsTarget = useChartControlTarget("forecast.swings");
+  const swingSizeTarget = useChartControlTarget("forecast.swing_size");
+  const clearTarget = useChartControlTarget("forecast.clear");
   if (session === null) {
     return null;
   }
@@ -81,6 +97,20 @@ export const ForecastBar = memo(function ForecastBar({
     ? CLEAR_LABEL
     : `${CLEAR_LABEL}: ${CLEAR_NO_PATH}`;
 
+  /** The control of the field at `key`. */
+  const fieldTarget = (key: DrawingFieldKey | undefined) => {
+    switch (key) {
+      case FORECAST_VOLATILITY_KEY:
+        return volatilityTarget;
+      case FORECAST_SWINGS_KEY:
+        return swingsTarget;
+      case FORECAST_SWING_SIZE_KEY:
+        return swingSizeTarget;
+      default:
+        return undefined;
+    }
+  };
+
   const values = forecastFieldValues(forecast.spec);
   const transient = {
     fields: values,
@@ -90,7 +120,7 @@ export const ForecastBar = memo(function ForecastBar({
   return (
     <Toolbar ariaLabel="Forecast bar" edge="start" density="compact" wrap>
       <Tooltip content={forecastTitle}>
-        <span className="inline-flex">
+        <span ref={buttonTarget} className="inline-flex">
           <Button
             type="button"
             variant="ghost"
@@ -111,19 +141,24 @@ export const ForecastBar = memo(function ForecastBar({
       </Tooltip>
       <ToolbarSeparator />
       {FORECAST_FIELD_TABLES.forecast.inputs.map((field) => (
-        <DrawingFieldControl
+        <div
           key={field.path.join(".")}
-          layout="toolbar"
-          field={field}
-          values={values}
-          onChange={(next) => applyTransientFields(transient, next)}
-          theme={theme}
-          revision={0}
-        />
+          ref={fieldTarget(field.path[0])}
+          className="flex"
+        >
+          <DrawingFieldControl
+            layout="toolbar"
+            field={field}
+            values={values}
+            onChange={(next) => applyTransientFields(transient, next)}
+            theme={theme}
+            revision={0}
+          />
+        </div>
       ))}
       <div className="flex-1" />
       <Tooltip content={clearTitle}>
-        <span className="inline-flex">
+        <span ref={clearTarget} className="inline-flex">
           <Button
             type="button"
             variant="icon-ghost"

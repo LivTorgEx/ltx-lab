@@ -9,6 +9,7 @@ import type {
   VisibleRange,
 } from "klinecharts";
 
+import { barDurationMs } from "../drawings/geometry/forecasting";
 import { realBarCount } from "../forecast/forecastData";
 import { CANDLE_PANE_ID } from "../indicators/indicatorOperations";
 import { paneButtonsShown } from "../legend/legendValues";
@@ -342,6 +343,21 @@ export function firstIndexFrom(
 }
 
 /**
+ * Sets the bar space a fit wants, within the chart's limits. The smallest bar space is lowered
+ * for a fit wider than one bar per pixel, down to `MIN_FIT_BAR_SPACE`.
+ */
+function setFitBarSpace(chart: TimeScaleChart, wanted: number): void {
+  const limit = chart.getLayoutOptions().barSpaceLimit;
+  if (wanted < limit.min && limit.min > MIN_FIT_BAR_SPACE) {
+    chart.setLayoutOptions({
+      barSpaceLimit: { min: Math.max(MIN_FIT_BAR_SPACE, wanted) },
+    });
+  }
+  const { min, max } = chart.getLayoutOptions().barSpaceLimit;
+  chart.setBarSpace(Math.min(max, Math.max(min, wanted)));
+}
+
+/**
  * Shows the bars `first` to `last` (data indexes) across the price pane. When `last` is the
  * last bar, the Canvas right margin stays beside it. The smallest bar space is lowered for a
  * range wider than one bar per pixel, down to `MIN_FIT_BAR_SPACE`.
@@ -359,20 +375,65 @@ export function fitBars(
   const lastIndex = Math.min(last, count - 1);
   const toEnd = lastIndex === count - 1;
   const offset = toEnd ? chart.getOffsetRightDistance() : 0;
-  const wanted = fitBarSpace(width, offset, lastIndex - Math.max(0, first) + 1);
-  const limit = chart.getLayoutOptions().barSpaceLimit;
-  if (wanted < limit.min && limit.min > MIN_FIT_BAR_SPACE) {
-    chart.setLayoutOptions({
-      barSpaceLimit: { min: Math.max(MIN_FIT_BAR_SPACE, wanted) },
-    });
-  }
-  const { min, max } = chart.getLayoutOptions().barSpaceLimit;
-  chart.setBarSpace(Math.min(max, Math.max(min, wanted)));
+  setFitBarSpace(
+    chart,
+    fitBarSpace(width, offset, lastIndex - Math.max(0, first) + 1)
+  );
   if (toEnd) {
     chart.scrollToRealTime();
   } else {
     chart.scrollToDataIndex(lastIndex);
   }
+}
+
+/**
+ * The data bars klinecharts keeps in the price pane at its right scroll limit (its default
+ * `setLeftMinVisibleBarCount`): a fit past the last bar keeps these in it.
+ */
+const RIGHT_LIMIT_BARS = 2;
+
+/** What a fit of a time span uses of a chart: the time scale and the chart's interval. */
+export type TimeSpanChart = TimeScaleChart & Pick<Chart, "getPeriod">;
+
+/**
+ * Shows the time `from` to `to` (ms) across the price pane. A span that ends at or before the
+ * last bar fits its bars as `fitBars` does. A span that ends after the last bar also counts the
+ * bars of the chart's interval from the last bar up to `to`, and at least the last
+ * `RIGHT_LIMIT_BARS` bars, then the view scrolls past the last bar, as Scroll to the most recent
+ * bar scrolls past forecast candles, so the Canvas right margin stays beside `to`. The stored
+ * right offset never changes.
+ */
+export function fitTimeSpan(
+  chart: TimeSpanChart,
+  from: number,
+  to: number
+): void {
+  const list = chart.getDataList();
+  const last = list[list.length - 1];
+  const width = mainPaneWidth(chart);
+  if (last === undefined || width === null || to < from) {
+    return;
+  }
+  const first = firstIndexFrom(list, from);
+  const barMs = barDurationMs(chart.getPeriod(), list);
+  const barsAfter =
+    to > last.timestamp && barMs !== null && barMs > 0
+      ? Math.ceil((to - last.timestamp) / barMs)
+      : 0;
+  if (barsAfter === 0) {
+    fitBars(chart, first, barIndexAtOrBefore(list, to));
+    return;
+  }
+  const start = Math.max(0, Math.min(first, list.length - RIGHT_LIMIT_BARS));
+  // Real time puts the last bar at the stored right offset: the margin kept beside `to`.
+  chart.scrollToRealTime();
+  const margin = chart.getOffsetRightDistance();
+  setFitBarSpace(
+    chart,
+    fitBarSpace(width, margin, list.length - start + barsAfter)
+  );
+  chart.scrollToRealTime();
+  chart.scrollByDistance(-barsAfter * chart.getBarSpace().bar);
 }
 
 /** Puts the bar `index` in the middle of the price pane (Go to a date). */

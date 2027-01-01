@@ -56,6 +56,17 @@ export type ChartForecastProps = {
   /** The path was removed (Remove, Delete, Backspace, wheel click, the forecast bar's Clear). */
   onClear: () => void;
   /**
+   * The forecast tool was armed (`true`: a path, or a continuation of the drawn one, is being
+   * drawn) or is no longer armed (`false`: a double-click finished it, Esc, a right-click or
+   * another tool cancelled it, or it can no longer be used: the forecast was removed, the chart
+   * type is price-based, the chart unmounted). Called on a change only, and `false` only to the
+   * callback that got `true`; a new callback while armed gets `false` on the old one, then
+   * `true`, so pass a stable one (a state setter or a `useCallback`). A double-click calls
+   * `onChange` with the path first, then this with `false`, so a spec with anchors while the
+   * tool is not armed is a path nobody is drawing.
+   */
+  onArmedChange?: (armed: boolean) => void;
+  /**
    * The intervals (seconds) the Simulation can show; the interval menu disables the others
    * with "Not available in Simulation".
    */

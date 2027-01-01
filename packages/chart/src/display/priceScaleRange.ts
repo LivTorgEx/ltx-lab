@@ -28,7 +28,9 @@ import {
   percentAxisRange,
   priceScaleAxisName,
   priceStepTicks,
+  rebasedValueToReal,
   regularAxisTemplate,
+  valueToLogReal,
   visibleBars,
   type PriceTickLabels,
 } from "./priceScale";
@@ -155,6 +157,9 @@ export function seriesPriceRange(
   return from <= to ? { from, to } : null;
 }
 
+/** Prices of the price pane, `from` not above `to`. */
+export type PriceSpan = { from: number; to: number };
+
 /** What the candle pane's price axis shows (the price-axis menu and the Scales settings). */
 export type PriceAxisSpec = {
   /** The scale in effect: a same-% compare has already forced Percent. */
@@ -177,6 +182,12 @@ export type PriceAxisSpec = {
    * the data. A drag on the axis needs none: klinecharts keeps the dragged range itself.
    */
   fixedRange: () => AxisRange | null;
+  /**
+   * The prices Auto's fit shows besides the bars in view, read on every layout: the point or
+   * drawing Bring into view moved the view to (`PriceScaleAutoState.shownPrices`); `null`: the
+   * bars only. A range Auto off keeps wins over it.
+   */
+  shownPrices: () => PriceSpan | null;
   /**
    * The tick labels of the Regular and Logarithmic scales, read on every tick build
    * (`chartPriceTickLabels`).
@@ -201,7 +212,33 @@ export type PriceAxisRangeInput = {
   gap: AxisGap;
 };
 
-/** The data range of the price axis (klinecharts adds the gaps to it). */
+/**
+ * Whether the data range `range` of a `mode` axis, once klinecharts adds the gaps (`rates`), shows
+ * every price of `prices`. The gaps are added to the real values, so the prices are compared as
+ * the axis maps them (log10 on the Logarithmic scale, linear on the others).
+ */
+function showsPrices(
+  range: AxisRange,
+  mode: ChartPriceScale,
+  rates: GapRates,
+  prices: PriceSpan
+): boolean {
+  const real = (price: number) =>
+    mode === "log"
+      ? valueToLogReal(price, range)
+      : rebasedValueToReal(price, range);
+  const bottom = range.realFrom - range.realRange * rates.bottom;
+  const top = range.realTo + range.realRange * rates.top;
+  const ends = [real(prices.from), real(prices.to)];
+  return ends.every((value) => value >= bottom && value <= top);
+}
+
+/**
+ * The data range of the price axis (klinecharts adds the gaps to it). With Auto on, the prices
+ * Bring into view shows (`shownPrices`) that the bars' range does not show, gaps included,
+ * widen the data to them; prices it shows leave the range as it is. Locked to a bar ratio, the
+ * range centres on the bars and those prices, or on those prices when both do not fit in it.
+ */
 export function priceAxisRange(
   spec: PriceAxisSpec,
   input: PriceAxisRangeInput
@@ -217,26 +254,38 @@ export function priceAxisRange(
     (spec.mainSeriesOnly
       ? seriesPriceRange(spec.chartType, spec.chartStyles, shownBars)
       : null) ?? defaultRange;
-  switch (spec.mode) {
-    case "linear": {
-      const ratio = spec.lockRatio;
-      return ratio !== null && ratio > 0 && height > 0 && barSpace > 0
-        ? lockedAxisRange(
-            (price.from + price.to) / 2,
-            ratio,
-            height,
-            barSpace,
-            rates
-          )
-        : linearAxisRange(price);
+  const fit = (data: PriceSpan): AxisRange => {
+    switch (spec.mode) {
+      case "linear": {
+        const ratio = spec.lockRatio;
+        return ratio !== null && ratio > 0 && height > 0 && barSpace > 0
+          ? lockedAxisRange(
+              (data.from + data.to) / 2,
+              ratio,
+              height,
+              barSpace,
+              rates
+            )
+          : linearAxisRange(data);
+      }
+      case "log":
+        return logAxisRange(data, () => minPositivePrice(shownBars));
+      case "percent":
+        return percentAxisRange(data, firstVisibleClose(bars, visible));
+      case "indexed":
+        return indexedAxisRange(data, firstVisibleClose(bars, visible));
     }
-    case "log":
-      return logAxisRange(price, () => minPositivePrice(shownBars));
-    case "percent":
-      return percentAxisRange(price, firstVisibleClose(bars, visible));
-    case "indexed":
-      return indexedAxisRange(price, firstVisibleClose(bars, visible));
+  };
+  const range = fit(price);
+  const shown = spec.shownPrices();
+  if (shown === null || showsPrices(range, spec.mode, rates, shown)) {
+    return range;
   }
+  const widened = fit({
+    from: Math.min(price.from, shown.from),
+    to: Math.max(price.to, shown.to),
+  });
+  return showsPrices(widened, spec.mode, rates, shown) ? widened : fit(shown);
 }
 
 /**
@@ -385,6 +434,23 @@ export type PriceScaleAutoState = {
   isAuto: (paneId: string) => boolean;
   /** The range Auto off keeps for the pane; `null` once its axis has another template. */
   fixedRange: (paneId: string) => AxisRange | null;
+  /**
+   * Bring into view: Auto's fit of the price pane also shows `prices` (the point or drawing the
+   * view was moved to), above or below the bars in view; prices it shows already leave the
+   * axis as it is. Auto stays on and keeps fitting: new bars widen the range as before. It
+   * lasts until the time scale next scrolls or zooms (`viewMoved`), the price pane's Auto
+   * changes or fits again (the menu, the corner, a drag, a wheel or a double click on the axis,
+   * Reset chart view, a new symbol, interval or data loader), or the next `showPrices`; `null`
+   * ends it. While the price pane's Auto is off nothing is shown: the range the user set stays.
+   */
+  showPrices: (prices: PriceSpan | null) => void;
+  /** The prices Auto's fit of the price pane shows besides its bars; `null`: the bars only. */
+  shownPrices: () => PriceSpan | null;
+  /**
+   * The time scale scrolled or zoomed (a drag, a wheel, a key, a navigation button, Go to, a
+   * resize that keeps the view): Auto fits the bars in view alone again.
+   */
+  viewMoved: () => void;
   /** The menu or the corner: turns Auto on or off. Returns the undo entry of a real change. */
   setAuto: (paneId: string, on: boolean) => UndoEntry | null;
   /** A drag or a wheel on the axis set its range. */
@@ -432,6 +498,7 @@ export function createPriceScaleAuto(
   const listeners = new Set<() => void>();
   let onRangeSet = options.onRangeSet;
   let revision = 0;
+  let shown: PriceSpan | null = null;
 
   const notify = () => {
     revision += 1;
@@ -467,7 +534,17 @@ export function createPriceScaleAuto(
     chart.overrideYAxis({ paneId, id: axis.id });
   };
 
+  /** Ends the prices Bring into view shows on `paneId`; whether it showed some. */
+  const endShown = (paneId: string): boolean => {
+    if (paneId !== options.pricePaneId || shown === null) {
+      return false;
+    }
+    shown = null;
+    return true;
+  };
+
   const turnOn = (paneId: string) => {
+    endShown(paneId);
     kept.delete(paneId);
     manual.delete(paneId);
     fit(paneId);
@@ -479,6 +556,7 @@ export function createPriceScaleAuto(
     if (axis === undefined) {
       return;
     }
+    endShown(paneId);
     kept.set(paneId, { range: { ...range }, axisName: axis.name });
     manual.add(paneId);
     fit(paneId);
@@ -488,8 +566,26 @@ export function createPriceScaleAuto(
   return {
     isAuto: (paneId) => !manual.has(paneId),
     fixedRange,
+    showPrices: (prices) => {
+      const paneId = options.pricePaneId;
+      if (manual.has(paneId) || (prices === null && shown === null)) {
+        return;
+      }
+      shown = prices === null ? null : { from: prices.from, to: prices.to };
+      // A view that did not move lays nothing out: the axis fits again with them now.
+      fit(paneId);
+    },
+    shownPrices: () => shown,
+    viewMoved: () => {
+      // The move lays the chart out, and its axis reads `shownPrices` then.
+      endShown(options.pricePaneId);
+    },
     setAuto: (paneId, on) => {
       const axis = axisOf(paneId);
+      if (on && !manual.has(paneId) && endShown(paneId)) {
+        // Reset chart view with Auto on: the axis fits the bars alone again.
+        fit(paneId);
+      }
       if (axis === undefined || on === !manual.has(paneId)) {
         return null;
       }
@@ -515,6 +611,7 @@ export function createPriceScaleAuto(
         return;
       }
       // klinecharts keeps the range it set and no longer calls `createRange`.
+      endShown(paneId);
       kept.delete(paneId);
       if (onRangeSet?.(paneId, { ...axis.getRange() }) === true) {
         notify();
@@ -526,11 +623,16 @@ export function createPriceScaleAuto(
     doubleClicked: (paneId) => {
       if (manual.has(paneId)) {
         turnOn(paneId);
+      } else if (endShown(paneId)) {
+        fit(paneId);
       }
     },
     reset: () => {
       // Every pane that is off fits again: a chart type change alone does not re-arm the axis.
       const offPanes = new Set([...manual, ...kept.keys()]);
+      if (endShown(options.pricePaneId)) {
+        offPanes.add(options.pricePaneId);
+      }
       kept.clear();
       manual.clear();
       offPanes.forEach(fit);
@@ -581,6 +683,26 @@ export function createPriceScaleAuto(
       };
     },
     revision: () => revision,
+  };
+}
+
+/**
+ * Ends the prices Bring into view shows (`viewMoved`) at each scroll or zoom of `chart`'s time
+ * scale, which klinecharts reports after it moved and before it lays the chart out. Returns the
+ * call that stops it.
+ */
+export function endShownPricesOnViewMove(
+  chart: Pick<Chart, "subscribeAction" | "unsubscribeAction">,
+  auto: Pick<PriceScaleAutoState, "viewMoved">
+): () => void {
+  const moved = () => {
+    auto.viewMoved();
+  };
+  chart.subscribeAction("onScroll", moved);
+  chart.subscribeAction("onZoom", moved);
+  return () => {
+    chart.unsubscribeAction("onScroll", moved);
+    chart.unsubscribeAction("onZoom", moved);
   };
 }
 

@@ -4,7 +4,9 @@ import type { ActionCallback } from "klinecharts";
 import { useChart } from "../context/chart";
 import { useChartSettings } from "../context/chartSettings";
 import { useSymbolKey } from "../context/symbolKey";
+import type { DrawingArm } from "../drawings/drawingController";
 import { useDrawingSession } from "../drawings/drawingSessionContext";
+import type { ChartType } from "../types/client/chart";
 import type { KLineChartNotice } from "../types/client/notice";
 import { forecastTransientRegistration } from "./forecastAnchors";
 import {
@@ -68,6 +70,23 @@ function pathFeed(
 }
 
 /**
+ * Whether the forecast tool is armed, as the host reads it (`ChartForecastProps.onArmedChange`):
+ * the drawing session arms `{kind: "forecast"}` while a forecast is passed on a time-based chart
+ * type. An arm the tool cannot use is disarmed at once (`useForecastTool`), so it never counts.
+ */
+export function forecastToolArmed(
+  forecast: ChartForecastProps | null,
+  chartType: ChartType,
+  armed: DrawingArm | null
+): boolean {
+  return (
+    forecast !== null &&
+    forecastTimeBased(chartType) &&
+    armed?.kind === "forecast"
+  );
+}
+
+/**
  * The Simulation's forecast tool on the chart of the surrounding providers:
  * - Arming: the Forecasting fly-out's Forecast row (or the forecast bar's Forecast button, or
  *   the path's Continue drawing) arms `{kind: "forecast"}` in the drawing session; this hook
@@ -81,7 +100,8 @@ function pathFeed(
  *   or before T0, or a continuation's point at or before the path's last point) is reported
  *   through `onNotice`. The tool disarms when the path is finished (Keep drawing never arms it
  *   again), and while it cannot be used (no `forecast`, a price-based chart type, the continued
- *   path changed or was cleared).
+ *   path changed or was cleared). The host hears each change of that through `onArmedChange`
+ *   (`forecastToolArmed`): `true` once armed, `false` once finished, cancelled or unusable.
  * - The drawn path: the overlay at the spec's anchors, re-placed when bars arrive. With
  *   Swings above 0 it draws the waves the synthetic bars follow between the points
  *   (`forecastSwingSegments`), with its straight line as a dashed guide. A dragged
@@ -230,6 +250,22 @@ export function useForecastTool(
     );
     applyForecastRightRoom(chart, tool.room);
   }, [chart, armed, available, anchors, origin]);
+
+  // The armed state for the host: `true` once armed, `false` (to the same callback) once the
+  // path is finished, the drawing cancelled, the tool unusable or the chart unmounted. The
+  // session's `armed` is a `useSyncExternalStore` read (sync lane), whose commit React ends by
+  // running these effects, so the host hears an arm or disarm in the task that made it.
+  const toolArmed = forecastToolArmed(forecast, chartType, armed);
+  const onArmedChange = forecast?.onArmedChange;
+  useEffect(() => {
+    if (!toolArmed || onArmedChange === undefined) {
+      return;
+    }
+    onArmedChange(true);
+    return () => {
+      onArmedChange(false);
+    };
+  }, [toolArmed, onArmedChange]);
 
   // The drawn path: the overlay at the spec's anchors, gone without a path.
   useEffect(() => {

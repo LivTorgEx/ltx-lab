@@ -32,6 +32,8 @@ import {
   type HeaderSettingsDialog,
   type HeaderSymbolSearch,
 } from "./components/KLineChartHeaderControls";
+import { KLineChartCommandSurface } from "./agent/KLineChartCommandSurface";
+import { createChartQuickSearchSlot } from "./agent/chartQuickSearchSlot";
 import { KLineChartBotPnl } from "./components/KLineChartBotPnl";
 import { KLineChartPnlSeries } from "./components/KLineChartPnlSeries";
 import { KLineChartIndicators } from "./components/KLineChartIndicators";
@@ -375,6 +377,8 @@ export function KLineChart({
   const [intervalMenuOpen, setIntervalMenuOpen] = useState(false);
   /** Go to is open (the bottom toolbar's button, Alt+G and Quick search open it). */
   const [goToOpen, setGoToOpen] = useState(false);
+  /** Quick search's rows, which the top toolbar publishes for the chart's command surface. */
+  const [quickSearchCommands] = useState(createChartQuickSearchSlot);
   const [chartInstance, setChartInstance] = useState<ChartInstance | null>(
     null
   );
@@ -1221,6 +1225,23 @@ export function KLineChart({
                         : { dataSymbolKey: tokenMarketDataSymbolKey })}
                     >
                       <PositionInfoPopover key={tradingLayers} />
+                      <KLineChartCommandSurface
+                        chartSettingName={chartSettingName}
+                        layoutId={layoutId ?? null}
+                        features={resolvedFeatures}
+                        timeframe={timeframe}
+                        supportedTimeframes={supportedTimeframes}
+                        timeframeLocked={timeframeLocked}
+                        isTimeframeAllowed={isTimeframeAllowed}
+                        priceTickSize={symbol?.price_tick_size ?? null}
+                        dataSymbolKey={tokenMarketDataSymbolKey}
+                        timeEndLoader={timeEndLoader}
+                        quickSearch={quickSearchCommands}
+                        onScreenshot={onScreenshot}
+                        onNotice={onNotice}
+                        onDrawingStorageError={onDrawingStorageError}
+                        onResetPriceScale={resetPriceScale}
+                      />
                       <KLineChartForecast
                         forecast={forecast ?? null}
                         onNotice={onNotice}
@@ -1339,6 +1360,7 @@ export function KLineChart({
                                   fullscreen={fullscreen}
                                   isTimeframeAllowed={isTimeframeAllowed}
                                   tradingShortcuts={tradingShortcuts}
+                                  quickSearchCommands={quickSearchCommands}
                                 >
                                   {children}
                                 </KLineChartHeaderControls>

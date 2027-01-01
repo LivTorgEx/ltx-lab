@@ -90,6 +90,12 @@ export type {
   ForecastSwingSize,
   ForecastVolatilityScale,
 } from "./forecast/types";
+// The click rule of the forecast path: where points anchor, and how many are not placed.
+export {
+  normalizeForecastAnchors,
+  unplacedForecastPoints,
+} from "./forecast/forecastAnchors";
+export type { ForecastPathPoint } from "./forecast/forecastAnchors";
 export type { ChartPriceScale, ChartType } from "./types/client/chart";
 export type { ChartScreenshotOutcome } from "./types/client/screenshot";
 export type {
@@ -126,3 +132,52 @@ export { ScreenshotMenu } from "./screenshot/ScreenshotMenu";
 export { CompareDialog } from "./compare/CompareDialog";
 export { KLineChartCompare } from "./compare/KLineChartCompare";
 export { LegendStatusLine } from "./legend/LegendStatusLine";
+// The agent command surface: what an assistant reads and does on a mounted chart.
+export {
+  AGENT_DRAWING_TOOLS,
+  chartCommandRegistry,
+} from "./agent/chartCommandRegistry";
+export { CHART_CONTROL_IDS } from "./agent/chartControlRegistry";
+export { chartStudies } from "./agent/agentStudies";
+export type {
+  ChartStudies,
+  ChartStudiesRequest,
+  ChartStudyBar,
+  ChartSwing,
+} from "./agent/agentStudies";
+export type {
+  AgentChartSettingsOp,
+  AgentCompareChange,
+  AgentDrawingArrange,
+  AgentDrawingEdit,
+  AgentDrawingInput,
+  AgentDrawingPoint,
+  AgentDrawingToolInfo,
+  AgentFieldValue,
+  AgentIndicatorOp,
+  AgentReplayOp,
+  AgentViewOp,
+  ChartAgentBar,
+  ChartAgentClosedBar,
+  ChartAgentCompare,
+  ChartAgentDrawing,
+  ChartAgentDrawingDetail,
+  ChartAgentFeatures,
+  ChartAgentIndicator,
+  ChartAgentIndicatorFigure,
+  ChartAgentIndicatorRow,
+  ChartAgentIndicatorValues,
+  ChartAgentState,
+  ChartBarRange,
+  ChartCommandDone,
+  ChartCommandError,
+  ChartCommandInfo,
+  ChartCommandResult,
+  ChartCommandSurface,
+  ChartControlId,
+  ChartIndicatorCatalogEntry,
+  ChartLocateTarget,
+  ChartScreenshotAction,
+  DrawingFieldInfo,
+  DrawingFieldTab,
+} from "./agent/chartCommandTypes";

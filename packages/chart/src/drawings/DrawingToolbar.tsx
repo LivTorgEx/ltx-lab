@@ -1,4 +1,4 @@
-import { memo, useState, type ReactNode } from "react";
+import { memo, useState, type ReactNode, type RefCallback } from "react";
 import { getSupportedOverlays } from "klinecharts";
 import { ZoomOut } from "lucide-react";
 import {
@@ -11,6 +11,7 @@ import {
   type EmojiPickerTab,
 } from "@livtorgex/ui-kit";
 
+import { useChartControlTarget } from "../agent/useChartControlTarget";
 import { useApplePlatform } from "../components/useChartHotkeys";
 // Registers the Zoom in tool's range overlays (`ZOOM_PRESS_OVERLAY_NAME`, `ZOOM_OVERLAY_NAME`).
 import "../overlays/zoomSelection";
@@ -55,7 +56,11 @@ import {
   type DrawingToolbarSlot,
   type DrawingToolbarSlotsContext,
 } from "./toolbarGroups";
-import type { ChartDrawingToolbarItem, GlyphTool } from "./types";
+import type {
+  ChartDrawingToolbarItem,
+  DrawingToolGroup,
+  GlyphTool,
+} from "./types";
 import { useDrawingToolPreferences } from "./useDrawingToolPreferences";
 
 type Props = {
@@ -138,6 +143,7 @@ export function flyoutEntries(
  * button arms its last used item, and its chevron opens the fly-out with the favourite stars.
  * The toolbar is as tall as its parent; when the tools do not fit, they scroll, with an arrow
  * at each end. Memoized: a chart render with the same props and drawing session leaves it out.
+ * The group buttons are the chart's controls an assistant points at.
  */
 export const DrawingToolbar = memo(function DrawingToolbar({
   forecast,
@@ -149,6 +155,18 @@ export const DrawingToolbar = memo(function DrawingToolbar({
     useDrawingToolPreferences(onStorageError);
   const [iconsOpen, setIconsOpen] = useState(false);
   const [iconsTab, setIconsTab] = useState<EmojiPickerTab>("emojis");
+  const groupTargets: Readonly<
+    Record<DrawingToolGroup, RefCallback<HTMLElement>>
+  > = {
+    cursors: useChartControlTarget("toolbar.cursors"),
+    trend: useChartControlTarget("toolbar.trend"),
+    gann_fibonacci: useChartControlTarget("toolbar.gann_fibonacci"),
+    patterns: useChartControlTarget("toolbar.patterns"),
+    forecasting: useChartControlTarget("toolbar.forecasting"),
+    shapes: useChartControlTarget("toolbar.shapes"),
+    annotations: useChartControlTarget("toolbar.annotations"),
+    icons: useChartControlTarget("toolbar.icons"),
+  };
   if (session === null || !session.drawingsEnabled) {
     return null;
   }
@@ -225,18 +243,19 @@ export const DrawingToolbar = memo(function DrawingToolbar({
                 ),
               };
         return (
-          <DrawingGroupButton
-            key={group}
-            label={DRAWING_TOOL_GROUP_LABELS[group]}
-            icon={toolbarItemIcon(shown)}
-            title={
-              state.kind === "disabled" ? `${title}: ${state.reason}` : title
-            }
-            pressed={toolbarItemActive(shown, armed, cursor)}
-            disabled={state.kind === "disabled"}
-            onClick={() => toggle(shown)}
-            flyout={flyout}
-          />
+          <div key={group} ref={groupTargets[group]}>
+            <DrawingGroupButton
+              label={DRAWING_TOOL_GROUP_LABELS[group]}
+              icon={toolbarItemIcon(shown)}
+              title={
+                state.kind === "disabled" ? `${title}: ${state.reason}` : title
+              }
+              pressed={toolbarItemActive(shown, armed, cursor)}
+              disabled={state.kind === "disabled"}
+              onClick={() => toggle(shown)}
+              flyout={flyout}
+            />
+          </div>
         );
       }
       case "separator":

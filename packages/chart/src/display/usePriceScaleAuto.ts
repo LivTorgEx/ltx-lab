@@ -15,6 +15,7 @@ import {
 } from "../indicators/indicatorOperations";
 import {
   createPriceScaleAuto,
+  endShownPricesOnViewMove,
   type PriceScaleAutoState,
 } from "./priceScaleRange";
 
@@ -80,6 +81,15 @@ export function usePriceScaleAuto(
   useEffect(() => {
     state?.reset();
   }, [state, resetKey]);
+
+  // The prices Bring into view shows end with the next scroll or zoom of the time scale.
+  useEffect(
+    () =>
+      chart === null || state === null
+        ? undefined
+        : endShownPricesOnViewMove(chart, state),
+    [chart, state]
+  );
 
   useEffect(() => {
     if (chart === null || state === null) {

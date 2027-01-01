@@ -7,6 +7,7 @@ import type {
   BarSpaceLimit,
   Bounding,
   KLineData,
+  Period,
 } from "klinecharts";
 
 import {
@@ -15,6 +16,7 @@ import {
   DEFAULT_MAX_BAR_SPACE,
   centerOnBar,
   fitBars,
+  fitTimeSpan,
   lastBarOutOfView,
   mainPaneWidth,
   maxBarSpace,
@@ -116,6 +118,7 @@ function timeScaleChart(bars: KLineData[]) {
     },
     zoomAtCoordinate: () => undefined,
     getDataList: () => state.dataList,
+    getPeriod: (): Period => ({ type: "hour", span: 1 }),
     getSize: () => size,
     getLayoutOptions: () => ({ barSpaceLimit: { ...state.limit } }),
     setLayoutOptions: (layout: { barSpaceLimit: Partial<BarSpaceLimit> }) => {
@@ -304,6 +307,54 @@ test("a range that ends before the last bar puts its last bar at the right edge"
 
   assert.equal(chart.state.barSpace, 10);
   assert.equal(chart.state.lastBarRightBars, -300);
+});
+
+/** The x of the bar at data index `index` in the price pane (past the data: a bar after the last one), as klinecharts places it. */
+function barX(chart: ReturnType<typeof timeScaleChart>, index: number): number {
+  const { dataList, lastBarRightBars, barSpace } = chart.state;
+  return (
+    PANE_WIDTH - (dataList.length + lastBarRightBars - index - 0.5) * barSpace
+  );
+}
+
+test("a time span that ends after the last bar shows both its ends, past the last bar, and keeps the right offset", () => {
+  const chart = timeScaleChart(hourlyBars(0, 300));
+  const offset = chart.state.offsetRight;
+  const inPane = (index: number) => {
+    const x = barX(chart, index);
+    return x >= 0 && x <= PANE_WIDTH;
+  };
+  // Scrolled back: a forecast from bar 280 to 40 bars after the last bar (299) is out of view.
+  assert.equal(inPane(339), false);
+
+  fitTimeSpan(chart, 280 * HOUR_MS, 339 * HOUR_MS);
+
+  assert.equal(inPane(280), true);
+  assert.equal(inPane(339), true);
+  assert.equal(chart.state.offsetRight, offset);
+
+  // A callout after the data alone shows beside the last two bars, which klinecharts keeps in
+  // the pane at its right scroll limit.
+  fitTimeSpan(chart, 330 * HOUR_MS, 330 * HOUR_MS);
+
+  assert.equal(inPane(330), true);
+  assert.equal(inPane(298), true);
+  assert.equal(chart.state.offsetRight, offset);
+});
+
+test("a time span inside the data fits its bars as fitBars does", () => {
+  const spanned = timeScaleChart(hourlyBars(0, 500));
+  const fitted = timeScaleChart(hourlyBars(0, 500));
+
+  fitTimeSpan(spanned, 100 * HOUR_MS, 199 * HOUR_MS);
+  fitBars(fitted, 100, 199);
+  assert.deepEqual(spanned.state, fitted.state);
+
+  // Up to the last bar: the Canvas right margin stays beside it. A start inside a bar begins
+  // at the next bar.
+  fitTimeSpan(spanned, 400 * HOUR_MS + HOUR_MS / 2, 499 * HOUR_MS);
+  fitBars(fitted, 401, 499);
+  assert.deepEqual(spanned.state, fitted.state);
 });
 
 test("a wide-bar type (Volume footprint) zooms in to half the price pane, past klinecharts' 50 px", () => {

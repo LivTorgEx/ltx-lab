@@ -63,6 +63,7 @@ const strictFiles = [
   "packages/chart/src/types/backtest/**/*.ts",
   "packages/chart/src/components/{KLineChartPnlSeries,KLineChartBotPnl,PnlSeriesLineInputs}.tsx",
   "packages/chart/src/context/{pnlSeriesSettings,legendBackground,backtestPnlEntry,forecastSource}.ts",
+  "packages/chart/src/agent/**/*.{ts,tsx}",
 ];
 
 export default [

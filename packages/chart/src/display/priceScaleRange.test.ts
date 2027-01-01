@@ -16,6 +16,7 @@ import {
   NO_SCALE_AXIS_GAP,
   PRICE_AXIS_GAP,
   createPriceScaleAuto,
+  endShownPricesOnViewMove,
   gapRates,
   lockRatioApplies,
   lockRatioOf,
@@ -76,6 +77,7 @@ function spec(fields: Partial<PriceAxisSpec> = {}): PriceAxisSpec {
     chartType: "candles",
     chartStyles: DEFAULT_CHART_TYPE_STYLES,
     fixedRange: () => null,
+    shownPrices: () => null,
     tickLabels: () => ({
       precision: 2,
       textSize: 12,
@@ -253,6 +255,112 @@ test("with other Canvas margins, a kept range and the lock still show as set", (
   const shownRatio = lockRatioOf(locked, height, 8);
   assert.ok(shownRatio !== null);
   near(shownRatio, 0.5);
+});
+
+/** The prices a data range shows once klinecharts adds the gaps, on a Regular axis. */
+function shownPriceRange(range: AxisRange, rates: GapRates): AxisRange {
+  return padded(range, rates);
+}
+
+test("Bring into view's prices above or below the bars in view widen the fit so they show, with the bars", () => {
+  const height = 400;
+  const rates = gapRates(PRICE_AXIS_GAP, height);
+  const input = {
+    defaultRange: linearAxisRange({ from: 90, to: 120 }),
+    bars: BARS,
+    visible: { from: 0, to: 4 },
+    height,
+    barSpace: 8,
+    gap: PRICE_AXIS_GAP,
+  };
+  // A callout's anchor and label far below the bars, a level above them.
+  for (const prices of [
+    { from: 40, to: 52 },
+    { from: 170, to: 170 },
+  ]) {
+    const shown = shownPriceRange(
+      priceAxisRange(spec({ shownPrices: () => prices }), input),
+      rates
+    );
+    assert.ok(shown.from < prices.from && shown.to > prices.to);
+    assert.ok(shown.from < 90 && shown.to > 120, "the bars in view still show");
+  }
+
+  // The Logarithmic scale shows them too (its gaps are added to log10 of the prices).
+  const log = priceAxisRange(
+    spec({ mode: "log", shownPrices: () => ({ from: 40, to: 40 }) }),
+    input
+  );
+  assert.ok(log.realFrom - log.realRange * rates.bottom < Math.log10(40));
+  assert.ok(log.realTo + log.realRange * rates.top > Math.log10(120));
+});
+
+test("prices the fit shows already, gaps included, leave the price range as it is", () => {
+  const input = {
+    defaultRange: linearAxisRange({ from: 90, to: 120 }),
+    bars: BARS,
+    visible: { from: 0, to: 4 },
+    height: 400,
+    barSpace: 8,
+    gap: PRICE_AXIS_GAP,
+  };
+  const bars = priceAxisRange(spec(), input);
+  // The shown range is 87 to 126: 88 is in the bottom gap, 125 in the top gap.
+  assert.deepEqual(
+    priceAxisRange(spec({ shownPrices: () => ({ from: 88, to: 125 }) }), input),
+    bars
+  );
+  assert.deepEqual(
+    priceAxisRange(
+      spec({ mode: "percent", shownPrices: () => ({ from: 100, to: 110 }) }),
+      input
+    ),
+    priceAxisRange(spec({ mode: "percent" }), input)
+  );
+  // A range kept by Auto off wins: the axis stays where the user set it.
+  const kept = linearAxisRange({ from: 80.5, to: 131 });
+  assert.deepEqual(
+    priceAxisRange(
+      spec({
+        fixedRange: () => kept,
+        shownPrices: () => ({ from: 10, to: 10 }),
+      }),
+      input
+    ),
+    priceAxisRange(spec({ fixedRange: () => kept }), input)
+  );
+});
+
+test("locked to a bar ratio, the range keeps its ratio and moves to prices it cannot show with the bars", () => {
+  const height = 400;
+  const rates = gapRates(PRICE_AXIS_GAP, height);
+  const input = {
+    defaultRange: linearAxisRange({ from: 90, to: 120 }),
+    bars: BARS,
+    visible: { from: 0, to: 4 },
+    height,
+    barSpace: 8,
+    gap: PRICE_AXIS_GAP,
+  };
+  // 0.5 per 8 px bar: the pane shows 25 price units.
+  const far = shownPriceRange(
+    priceAxisRange(
+      spec({ lockRatio: 0.5, shownPrices: () => ({ from: 40, to: 40 }) }),
+      input
+    ),
+    rates
+  );
+  near(far.to - far.from, 25);
+  assert.ok(far.from < 40 && far.to > 40);
+  // Near the bars: the range takes in both.
+  const near130 = shownPriceRange(
+    priceAxisRange(
+      spec({ lockRatio: 2, shownPrices: () => ({ from: 130, to: 130 }) }),
+      input
+    ),
+    rates
+  );
+  assert.ok(near130.from < 90 && near130.to > 130);
 });
 
 test("a No-scale axis puts its data in the bottom fifth of the pane", () => {
@@ -726,4 +834,91 @@ test("with the mirror and the follower together, a drag stored as Auto off and i
     null,
     "klinecharts keeps the dragged range"
   );
+});
+
+test("Bring into view's prices stay in the fit until the time scale scrolls or zooms", () => {
+  const fake = fakeChart();
+  const auto = createPriceScaleAuto(fake.chart, { pricePaneId: PANE });
+  const listeners = new Map<string, Set<() => void>>();
+  const stop = endShownPricesOnViewMove(
+    {
+      subscribeAction: (type, callback) => {
+        const set = listeners.get(type) ?? new Set<() => void>();
+        set.add(() => callback());
+        listeners.set(type, set);
+      },
+      unsubscribeAction: (type) => {
+        listeners.delete(type);
+      },
+    },
+    auto
+  );
+  const fire = (type: string) => listeners.get(type)?.forEach((run) => run());
+
+  auto.showPrices({ from: 40, to: 52 });
+  assert.deepEqual(auto.shownPrices(), { from: 40, to: 52 });
+  // The axis fits again with them (a view that did not move lays nothing out); Auto stays on.
+  assert.deepEqual(lastOf(fake.overrides), {
+    paneId: PANE,
+    id: `${PANE}_axis`,
+  });
+  assert.equal(auto.isAuto(PANE), true);
+  // The next stop replaces them.
+  auto.showPrices({ from: 170, to: 170 });
+  assert.deepEqual(auto.shownPrices(), { from: 170, to: 170 });
+
+  // The user pans: the axis fits the bars alone again.
+  fire("onScroll");
+  assert.equal(auto.shownPrices(), null);
+  auto.showPrices({ from: 40, to: 40 });
+  fire("onZoom");
+  assert.equal(auto.shownPrices(), null);
+
+  stop();
+  auto.showPrices({ from: 40, to: 40 });
+  fire("onScroll");
+  assert.deepEqual(
+    auto.shownPrices(),
+    { from: 40, to: 40 },
+    "a stopped subscription ends nothing"
+  );
+});
+
+test("Bring into view's prices end when the price axis' Auto changes or fits again, and wait while Auto is off", () => {
+  const fake = fakeChart();
+  const auto = createPriceScaleAuto(fake.chart, { pricePaneId: PANE });
+  const show = () => auto.showPrices({ from: 40, to: 40 });
+
+  // Reset chart view with Auto on fits the bars alone again, with no undo entry.
+  show();
+  const before = fake.overrides.length;
+  assert.equal(auto.setAuto(PANE, true), null);
+  assert.equal(auto.shownPrices(), null);
+  assert.equal(fake.overrides.length, before + 1);
+  // A double click on the axis, a new symbol or interval, a drag.
+  show();
+  auto.doubleClicked(PANE);
+  assert.equal(auto.shownPrices(), null);
+  show();
+  auto.reset();
+  assert.equal(auto.shownPrices(), null);
+  assert.equal(auto.isAuto(PANE), true);
+  show();
+  fake.setRange(PANE, linearAxisRange({ from: 30, to: 140 }));
+  auto.rangeSet(PANE);
+  assert.equal(auto.shownPrices(), null);
+  assert.equal(auto.isAuto(PANE), false);
+
+  // Auto off: the range the user set stays, nothing is shown besides it.
+  const overrides = fake.overrides.length;
+  show();
+  assert.equal(auto.shownPrices(), null);
+  assert.equal(fake.overrides.length, overrides);
+  // Auto on from the menu: Bring into view shows prices again.
+  auto.setAuto(PANE, true);
+  show();
+  assert.deepEqual(auto.shownPrices(), { from: 40, to: 40 });
+  // Auto off from the menu keeps the range in view and ends them.
+  auto.setAuto(PANE, false);
+  assert.equal(auto.shownPrices(), null);
 });

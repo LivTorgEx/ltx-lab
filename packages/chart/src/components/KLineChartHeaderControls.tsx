@@ -24,6 +24,9 @@ import type { ViewportPriceScaleCorner } from "./KLineChartViewport";
 import { KeyboardShortcutsDialog } from "./KeyboardShortcutsDialog";
 import { TableViewDialog } from "./TableViewDialog";
 import { useApplePlatform, useChartHotkeys } from "./useChartHotkeys";
+import { KLineChartQuickSearchCommands } from "../agent/KLineChartQuickSearchCommands";
+import type { ChartQuickSearchSlot } from "../agent/chartQuickSearchSlot";
+import type { ChartQuickSearchInput } from "../agent/useChartQuickSearchCommands";
 import { IntrabarDataLoader } from "../chartTypes/IntrabarDataLoader";
 import { CompareDialog } from "../compare/CompareDialog";
 import { KLineChartCompare } from "../compare/KLineChartCompare";
@@ -170,6 +173,8 @@ type Props = {
   isTimeframeAllowed?: (seconds: number) => boolean;
   /** The consumer's trading keys, under Trading in the Keyboard shortcuts dialog. */
   tradingShortcuts?: readonly KLineChartTradingShortcut[];
+  /** Where Quick search's rows are published for the chart's command surface. */
+  quickSearchCommands: ChartQuickSearchSlot;
 };
 
 /** Without fullscreen mode the main menu row does nothing. */
@@ -188,7 +193,9 @@ function noFullscreen() {}
  * the compare realtime feed and the live `children`. Ctrl+Z / Ctrl+Y undo and redo the
  * chart's changes here; the pane double-click (`KLineChartPaneDoubleClick`, off an indicator's
  * series and a drawing) sets the pane state through the chart's indicator operations on this
- * undo history. Memoized: a chart render with the same props leaves it out.
+ * undo history. It publishes Quick search's rows to `quickSearchCommands`, so the chart's
+ * command surface lists and runs the same rows. Memoized: a chart render with the same props
+ * leaves it out.
  */
 export const KLineChartHeaderControls = memo(function KLineChartHeaderControls({
   chart,
@@ -229,6 +236,7 @@ export const KLineChartHeaderControls = memo(function KLineChartHeaderControls({
   fullscreen,
   isTimeframeAllowed,
   tradingShortcuts,
+  quickSearchCommands,
 }: Props) {
   const settings = useChartSettings();
   const adapter = useKLineChartDataAdapter();
@@ -357,8 +365,7 @@ export const KLineChartHeaderControls = memo(function KLineChartHeaderControls({
     })
   );
 
-  // Quick search: the main menu's actions and the toolbar's dialogs, then (`ChartQuickSearch`)
-  // the rows of the chart's other menus.
+  // The main menu's actions and the toolbar's dialogs, the first rows of Quick search.
   const mainMenuEntries: ActionMenuEntry[] = [
     {
       kind: "action",
@@ -408,6 +415,64 @@ export const KLineChartHeaderControls = memo(function KLineChartHeaderControls({
       onSelect: () => setShortcutsOpen(true),
     },
   ];
+  // Quick search's rows: the main menu's actions and the toolbar's dialogs, then the rows of
+  // the chart's other menus (`useChartQuickSearchCommands`). The chart's command surface lists
+  // and runs the same rows (`KLineChartQuickSearchCommands`).
+  const quickSearchInput: ChartQuickSearchInput = {
+    name: chartSettingName,
+    timeframe,
+    mainMenu: mainMenuEntries,
+    chartMenu: {
+      lockedTime: cursorLock.lockedTime,
+      onLockedTimeChange: cursorLock.onLockedTimeChange,
+      onTableView: () => setTableOpen(true),
+      ...(onResetPriceScale === undefined ? {} : { onResetPriceScale }),
+      ...(onCreateAlert === undefined ? {} : { onCreateAlert }),
+      ...(onNotice === undefined ? {} : { onNotice }),
+      ...(openSettings === undefined ? {} : { onOpenSettings: openSettings }),
+    },
+    ...(crosshairPrice === undefined ? {} : { crosshairPrice }),
+    ...(crosshairTime === undefined ? {} : { crosshairTime }),
+    ...(priceScaleCorner === undefined || !tokenSymbolKey
+      ? {}
+      : { priceScaleCorner }),
+    ...(settingsDialog === undefined
+      ? {}
+      : { onScaleSettings: () => settingsDialog.onOpen("scales") }),
+    intervals:
+      intervalShown && !timeframeLocked
+        ? {
+            supported,
+            canAggregate,
+            ...(isTimeframeAllowed === undefined ? {} : { isTimeframeAllowed }),
+          }
+        : null,
+    chartTypes: features.chartType
+      ? {
+          priceTickSize,
+          replay: replayOn,
+        }
+      : null,
+    drawings: drawingTools
+      ? {
+          forecast: drawingForecast ?? null,
+          ...(onDrawingStorageError === undefined
+            ? {}
+            : { onStorageError: onDrawingStorageError }),
+        }
+      : null,
+    snapshot:
+      features.screenshot && tokenSymbolKey
+        ? { ...(onScreenshot === undefined ? {} : { onScreenshot }) }
+        : null,
+    goTo:
+      onGoTo === undefined || !tokenSymbolKey
+        ? null
+        : {
+            available: goToAvailable(chart, timeframeLocked, replay),
+            onOpen: onGoTo,
+          },
+  };
   return (
     // A narrow chart scrolls the row sideways, with no scrollbar that takes height from the
     // chart: while items do not fit, an arrow at each end of the row (the kit Toolbar's
@@ -543,72 +608,13 @@ export const KLineChartHeaderControls = memo(function KLineChartHeaderControls({
       {quickSearchOpen ? (
         <ChartQuickSearch
           onOpenChange={setQuickSearchOpen}
-          name={chartSettingName}
-          timeframe={timeframe}
-          mainMenu={mainMenuEntries}
-          chartMenu={{
-            lockedTime: cursorLock.lockedTime,
-            onLockedTimeChange: cursorLock.onLockedTimeChange,
-            onTableView: () => setTableOpen(true),
-            ...(onResetPriceScale === undefined ? {} : { onResetPriceScale }),
-            ...(onCreateAlert === undefined ? {} : { onCreateAlert }),
-            ...(onNotice === undefined ? {} : { onNotice }),
-            ...(openSettings === undefined
-              ? {}
-              : { onOpenSettings: openSettings }),
-          }}
-          {...(crosshairPrice === undefined ? {} : { crosshairPrice })}
-          {...(crosshairTime === undefined ? {} : { crosshairTime })}
-          {...(priceScaleCorner === undefined || !tokenSymbolKey
-            ? {}
-            : { priceScaleCorner })}
-          {...(settingsDialog === undefined
-            ? {}
-            : { onScaleSettings: () => settingsDialog.onOpen("scales") })}
-          intervals={
-            intervalShown && !timeframeLocked
-              ? {
-                  supported,
-                  canAggregate,
-                  ...(isTimeframeAllowed === undefined
-                    ? {}
-                    : { isTimeframeAllowed }),
-                }
-              : null
-          }
-          chartTypes={
-            features.chartType
-              ? {
-                  priceTickSize,
-                  replay: replayOn,
-                }
-              : null
-          }
-          drawings={
-            drawingTools
-              ? {
-                  forecast: drawingForecast ?? null,
-                  ...(onDrawingStorageError === undefined
-                    ? {}
-                    : { onStorageError: onDrawingStorageError }),
-                }
-              : null
-          }
-          snapshot={
-            features.screenshot && tokenSymbolKey
-              ? { ...(onScreenshot === undefined ? {} : { onScreenshot }) }
-              : null
-          }
-          goTo={
-            onGoTo === undefined || !tokenSymbolKey
-              ? null
-              : {
-                  available: goToAvailable(chart, timeframeLocked, replay),
-                  onOpen: onGoTo,
-                }
-          }
+          {...quickSearchInput}
         />
       ) : null}
+      <KLineChartQuickSearchCommands
+        slot={quickSearchCommands}
+        input={quickSearchInput}
+      />
       <TableViewDialog open={tableOpen} onOpenChange={setTableOpen} />
       <KeyboardShortcutsDialog
         open={shortcutsOpen}

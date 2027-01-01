@@ -300,6 +300,7 @@ export function useChartDisplay(
       chartType,
       chartStyles: stylesRef.current,
       fixedRange: () => autoState?.fixedRange(CANDLE_PANE_ID) ?? null,
+      shownPrices: () => autoState?.shownPrices() ?? null,
       tickLabels: () => chartPriceTickLabels(chart),
     };
     specRef.current = spec;

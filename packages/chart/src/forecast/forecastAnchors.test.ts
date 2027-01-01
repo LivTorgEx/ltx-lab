@@ -86,6 +86,7 @@ import type {
   ForecastAnchor,
   ForecastOrigin,
 } from "./types";
+import { forecastToolArmed } from "./useForecastTool";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -1667,6 +1668,115 @@ test("a right-click or Esc cancels a continuation: only its points go, the path 
   assert.equal(forecastPathOverlayState(chart), "drawn");
   assert.deepEqual(chart.overlay(FORECAST_PATH_ID).points, shown);
   assert.deepEqual(changes, []);
+});
+
+test("the host reads the tool as armed while a path is drawn; a double-click, a right-click, Esc or another tool ends it", async () => {
+  const { chart, controller, state, changes, startPath } =
+    await forecastChart(SPEC);
+  const armedForHost = () =>
+    forecastToolArmed(state.forecast, "candles", controller.getState().armed);
+  assert.equal(armedForHost(), false);
+
+  controller.armTool({ kind: "forecast" });
+  startPath();
+  assert.equal(armedForHost(), true);
+  assert.equal(chart.rightClick(FORECAST_PATH_ID), true);
+  assert.equal(armedForHost(), false);
+
+  controller.armTool({ kind: "forecast" });
+  startPath();
+  assert.equal(armedForHost(), true);
+  // Esc disarms the tool.
+  controller.disarm();
+  assert.equal(armedForHost(), false);
+
+  controller.armTool({ kind: "forecast" });
+  startPath();
+  controller.armTool({ kind: "eraser" });
+  assert.equal(armedForHost(), false);
+  assert.deepEqual(changes, []);
+
+  controller.armTool({ kind: "forecast" });
+  startPath();
+  assert.equal(armedForHost(), true);
+  chart.finish(FORECAST_PATH_ID, [
+    { timestamp: minutesAfterT0(2), value: 101 },
+    { timestamp: minutesAfterT0(5), value: 103 },
+    { timestamp: minutesAfterT0(5), value: 103 },
+  ]);
+  // The finished path reached the host, and the tool is no longer armed.
+  assert.deepEqual(changes, [DRAWN]);
+  assert.equal(armedForHost(), false);
+});
+
+test("the host reads a continuation as armed until it is finished or cancelled; the drawn path stays", async () => {
+  const {
+    chart,
+    controller,
+    transients,
+    state,
+    changes,
+    showPath,
+    startContinuation,
+  } = await forecastChart(DRAWN);
+  const armedForHost = () =>
+    forecastToolArmed(state.forecast, "candles", controller.getState().armed);
+  showPath();
+  assert.equal(armedForHost(), false);
+
+  controller.armTool({ kind: "forecast" });
+  startContinuation();
+  assert.equal(armedForHost(), true);
+  controller.disarm();
+  assert.equal(armedForHost(), false);
+  assert.equal(forecastPathOverlayState(chart), "drawn");
+
+  // Continue drawing in the path's floating toolbar arms it again.
+  const [button] = transients.get(FORECAST_PATH_ID)?.toolbarActions ?? [];
+  button?.onSelect();
+  startContinuation();
+  assert.equal(armedForHost(), true);
+  chart.finish(FORECAST_CONTINUE_ID, [
+    { timestamp: minutesAfterT0(8), value: 106 },
+    { timestamp: minutesAfterT0(8), value: 106 },
+  ]);
+  assert.deepEqual(changes, [
+    {
+      ...DRAWN,
+      anchors: [...DRAWN.anchors, { time: minutesAfterT0(8), price: 106 }],
+    },
+  ]);
+  assert.equal(armedForHost(), false);
+});
+
+test("the host never reads the tool as armed without a forecast, on a price-based chart type or with another tool", () => {
+  const forecast: ChartForecastProps = {
+    origin: ORIGIN,
+    spec: SPEC,
+    bars: [],
+    onChange: () => undefined,
+    onClear: () => undefined,
+    isTimeframeAllowed: () => true,
+  };
+  assert.equal(
+    forecastToolArmed(forecast, "candles", { kind: "forecast" }),
+    true
+  );
+  assert.equal(forecastToolArmed(forecast, "line", { kind: "forecast" }), true);
+  assert.equal(forecastToolArmed(null, "candles", { kind: "forecast" }), false);
+  assert.equal(
+    forecastToolArmed(forecast, "renko", { kind: "forecast" }),
+    false
+  );
+  assert.equal(
+    forecastToolArmed(forecast, "point_and_figure", { kind: "forecast" }),
+    false
+  );
+  assert.equal(
+    forecastToolArmed(forecast, "candles", { kind: "measure" }),
+    false
+  );
+  assert.equal(forecastToolArmed(forecast, "candles", null), false);
 });
 
 test("a right-click on a point offers Remove point, on the line Add point; each emits the new path", async () => {
